@@ -1,0 +1,1267 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+proxies:
+- name: 🇺🇸美国-01 VLESS
+  type: vless
+  server: 173.232.201.34
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇺🇸美国-02 VLESS
+  server: 68.67.199.106
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 🇺🇸美国-03 VLESS
+  type: vless
+  server: 188.114.97.6
+  port: 8080
+  udp: true
+  uuid: b9ede7a5-5b4b-4aee-ac37-2c307e587e47
+  network: ws
+  ws-opts:
+    path: /eyJqdW5rIjoidVkzQm1ROUg4dyIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=
+    headers:
+      Host: courses.mftplus.qzz.io
+- name: 🇺🇸美国-04 VLESS
+  server: 68.67.199.43
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 🇺🇸美国-05 VLESS
+  type: vless
+  server: 172.252.128.25
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇺🇸美国-06 VLESS
+  server: 64.50.179.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: firefox
+  network: tcp
+- name: 🇺🇸美国-07 VLESS
+  type: vless
+  server: 173.232.182.43
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇺🇸美国-08 VLESS
+  type: vless
+  server: 68.67.199.124
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇺🇸美国-09 VLESS
+  type: vless
+  server: 40.27.216.61
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇺🇸美国-10 VLESS
+  type: vless
+  server: 173.232.182.16
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇺🇸美国-11 VLESS
+  type: vless
+  server: 173.232.182.169
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇺🇸美国-12 VLESS
+  type: vless
+  server: 173.232.201.52
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇺🇸美国-13 VLESS
+  type: vless
+  server: 173.232.182.97
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇺🇸美国-14 VLESS
+  type: vless
+  server: 15.204.97.219
+  port: 23576
+  udp: true
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  flow: xtls-rprx-vision
+  tls: true
+  servername: fuck.rkn
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+- name: 🇺🇸美国-15 VLESS
+  type: vless
+  server: 188.114.98.0
+  port: 443
+  udp: true
+  uuid: b1671405-ffaa-4aed-811b-40855d3be66a
+  tls: true
+  servername: usa.fortunate.de5.net
+  client-fingerprint: firefox
+  alpn:
+  - h2
+  network: xhttp
+- name: 🇸🇬新加坡-01 VLESS
+  server: 66.90.116.135
+  port: 443
+  type: vless
+  uuid: 6b9aec02-7ea9-4760-bbfa-738341571e01
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.apple.com
+  reality-opts:
+    public-key: lRT7oW-CFYOSZ6xr-e3vF4eMb1ieDO05vTpO0CA18wI
+    short-id: 3694f3a8e358a29d
+  client-fingerprint: chrome
+  network: tcp
+- name: 🇸🇬新加坡-02 VMESS
+  server: 178.83.114.53
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: 🇸🇬新加坡-03 VLESS
+  type: vless
+  server: 178.83.114.88
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇸🇬新加坡-04 VMESS
+  server: 178.83.114.24
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: 🇸🇬新加坡-05 VMESS
+  server: 178.83.114.96
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: 🇭🇰香港-01 SS
+  type: ss
+  server: 151.247.44.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇭🇰香港-02 VLESS
+  type: vless
+  server: 151.247.44.16
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇭🇰香港-03 VLESS
+  type: vless
+  server: 8.217.1.203
+  port: 8443
+  udp: true
+  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: random
+  reality-opts:
+    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
+    short-id: 0bf55f64
+- name: 🇭🇰香港-04 TROJAN
+  server: 185.14.47.138
+  port: 443
+  type: trojan
+  password: UX82473651
+  udp: true
+  sni: peaceful-lamprey.otter826.click
+  network: tcp
+- name: 🇭🇰香港-05 SS
+  type: ss
+  server: 38.207.142.92
+  port: 3443
+  cipher: chacha20-ietf-poly1305
+  password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
+  udp: true
+- name: 🇯🇵日本-01 VMESS
+  server: 168.138.43.75
+  port: 80
+  type: vmess
+  uuid: 11c3627f-31e8-4695-dfbd-34076e2f1f5d
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: false
+  servername: jp01.a0a.xyz
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: jp01.a0a.xyz
+- name: 🇯🇵日本-02 SS
+  type: ss
+  server: 8.216.3.83
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- cipher: aes-256-gcm
+  name: 🇯🇵日本-03 SS
+  password: '123456'
+  port: 5555
+  server: 8.209.197.190
+  type: ss
+  udp: true
+- name: 🇯🇵日本-04 SS
+  type: ss
+  server: 8.209.249.205
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵日本-05 VLESS
+  server: 82.47.148.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 🇯🇵日本-06 VLESS
+  type: vless
+  server: 82.47.148.16
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇯🇵日本-07 SS
+  type: ss
+  server: 8.211.131.30
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇹🇼台湾-01 SS
+  type: ss
+  server: 136.176.200.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇹🇼台湾-02 SS
+  type: ss
+  server: 136.176.200.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇹🇼台湾-03 HTTP
+  password: exaxgqkKkd0TAMrCxeonWg==
+  port: 1443
+  server: twmoon1-cdn-route.couldflare-cdn.com
+  skip-cert-verify: false
+  sni: twmoon1-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+- name: 🇹🇼台湾-04 ANYTLS
+  type: anytls
+  server: er8u54dh.df6h451rh.xin
+  port: 443
+  password: 2902c46c8493
+  udp: true
+  sni: px.ads.linkedin.com
+  skip-cert-verify: true
+- client-fingerprint: chrome
+  name: 🇹🇼台湾-05 ANYTLS
+  password: 0324fbc29561
+  port: 443
+  server: a54ge.df6h451rh.xin
+  skip-cert-verify: true
+  sni: docs.microsoft.com
+  type: anytls
+  udp: true
+- client-fingerprint: chrome
+  name: 🇹🇼台湾-06 ANYTLS
+  password: 0324fbc29561
+  port: 443
+  server: mfjh645drfj1dr6j5.df6h451rh.xin
+  servername: px.ads.linkedin.com
+  skip-cert-verify: true
+  sni: px.ads.linkedin.com
+  tls: true
+  type: anytls
+- name: 🇰🇷韩国-01 SS
+  type: ss
+  server: 141.164.34.105
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇰🇷韩国-02 SS
+  type: ss
+  server: 141.164.37.134
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇰🇷韩国-03 VMESS
+  type: vmess
+  server: 132.145.80.230
+  port: 80
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: kr02.a0a.xyz
+- name: 🇰🇷韩国-04 VLESS
+  server: 152.69.226.63
+  port: 25555
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  udp: true
+  tls: false
+  servername: 152.69.226.63
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 152.69.226.63
+- name: 🇰🇷韩国-05 VMESS
+  server: 141.164.54.56
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: 🇰🇷韩国-06 VLESS
+  type: vless
+  server: 158.247.218.240
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇬🇧英国-01 VLESS
+  server: 176.126.194.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 🇬🇧英国-02 VLESS
+  server: 185.122.130.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 🇬🇧英国-03 VLESS
+  port: 4443
+  server: 57.129.131.200
+  tls: false
+  type: vless
+  uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+- name: 🇬🇧英国-04 VLESS
+  server: 176.126.192.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  network: tcp
+- name: 🇩🇪德国-01 VLESS
+  server: 82.153.62.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 🇩🇪德国-02 VLESS
+  server: 179.69.116.216
+  port: 2083
+  type: vless
+  uuid: f49f19c4-2c6c-42c7-8e28-89110daf3198
+  udp: true
+  tls: false
+  network: grpc
+  grpc-opts:
+    grpc-service-name: service-b8141146c0a9
+- name: 🇩🇪德国-03 VLESS
+  server: 170.62.194.102
+  port: 443
+  type: vless
+  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: anytype.io
+  reality-opts:
+    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
+    short-id: eb3f70d5c2adb308
+  client-fingerprint: chrome
+  network: tcp
+- name: 🇩🇪德国-04 VLESS
+  type: vless
+  server: 64.204.147.70
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇩🇪德国-05 VLESS
+  type: vless
+  server: 151.242.31.142
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇳🇱荷兰-01 VLESS
+  server: 51.158.206.34
+  port: 23576
+  type: vless
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: fuck.rkn
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+  client-fingerprint: chrome
+  network: tcp
+- name: 🇳🇱荷兰-02 VLESS
+  type: vless
+  server: 95.155.131.61
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇳🇱荷兰-03 VLESS
+  server: 95.155.131.34
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 🇳🇱荷兰-04 VLESS
+  server: 82.23.165.25
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 🇳🇱荷兰-05 VLESS
+  type: vless
+  server: 95.155.131.88
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇫🇷法国-01 VLESS
+  server: ov-france1.09vpn.com
+  port: 80
+  type: vless
+  uuid: f5c47e9c-914a-4a91-a81e-a5a77bc10fc1
+  udp: true
+  tls: false
+  servername: ov-france1.09vpn.com
+  network: ws
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: ov-france1.09vpn.com
+- name: 🇫🇷法国-02 SS
+  type: ss
+  server: 79.127.134.247
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇫🇷法国-03 VLESS
+  server: 178.92.58.52
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 🇫🇷法国-04 VLESS
+  type: vless
+  server: 38.109.228.67
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  sni: cloudflare.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇫🇷法国-05 VLESS
+  type: vless
+  server: 62.210.91.10
+  port: 23576
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  flow: xtls-rprx-vision
+  tls: true
+  servername: fuck.rkn
+  sni: fuck.rkn
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: ''
+- name: 🇨🇦加拿大-01 VLESS
+  type: vless
+  server: lfk45ky1.zibayeman.com
+  port: 8443
+  udp: true
+  uuid: 75689fde-9424-4005-aece-5718bb202b8a
+  tls: true
+  servername: lfk45ky1.zibayeman.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: lfk45ky1.zibayeman.com
+- name: 🇦🇺澳大利亚-01 VMESS
+  server: 158.173.18.208
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: 🇦🇺澳大利亚-02 SS
+  type: ss
+  server: 158.173.18.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇦🇺澳大利亚-03 TROJAN
+  type: trojan
+  server: 87.121.33.206
+  port: 443
+  password: UX82473651
+  tls: true
+  servername: inviting-serval.otter826.click
+  sni: inviting-serval.otter826.click
+  skip-cert-verify: true
+- name: 🇧🇪BE-01 VLESS
+  type: vless
+  server: 82.152.192.192
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇨🇭瑞士-01 VLESS
+  server: 178.83.209.79
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 🇪🇸西班牙-01 VLESS
+  server: 93.177.115.25
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 🇭🇺HU-01 VLESS
+  server: 87.229.35.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+- name: 🇮🇪IE-01 VLESS
+  type: vless
+  server: 151.245.149.7
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇮🇱IL-01 VLESS
+  type: vless
+  server: 79.176.255.7
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇮🇹意大利-01 VLESS
+  type: vless
+  server: 185.164.175.88
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇲🇽墨西哥-01 VLESS
+  server: 151.242.20.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  network: tcp
+proxy-groups:
+- name: 节点选择
+  type: select
+  proxies:
+  - 自动选择
+  - 🇺🇸美国
+  - 🇸🇬新加坡
+  - 🇭🇰香港
+  - 🇯🇵日本
+  - 🇹🇼台湾
+  - 🇰🇷韩国
+  - 🇬🇧英国
+  - 🇩🇪德国
+  - 🇳🇱荷兰
+  - 🇫🇷法国
+  - 🇨🇦加拿大
+  - 🇦🇺澳大利亚
+  - 🇧🇪BE
+  - 🇨🇭瑞士
+  - 🇪🇸西班牙
+  - 🇭🇺HU
+  - 🇮🇪IE
+  - 🇮🇱IL
+  - 🇮🇹意大利
+  - 🇲🇽墨西哥
+  - 🇺🇸美国-01 VLESS
+  - 🇺🇸美国-02 VLESS
+  - 🇺🇸美国-03 VLESS
+  - 🇺🇸美国-04 VLESS
+  - 🇺🇸美国-05 VLESS
+  - 🇺🇸美国-06 VLESS
+  - 🇺🇸美国-07 VLESS
+  - 🇺🇸美国-08 VLESS
+  - 🇺🇸美国-09 VLESS
+  - 🇺🇸美国-10 VLESS
+  - 🇺🇸美国-11 VLESS
+  - 🇺🇸美国-12 VLESS
+  - 🇺🇸美国-13 VLESS
+  - 🇺🇸美国-14 VLESS
+  - 🇺🇸美国-15 VLESS
+  - 🇸🇬新加坡-01 VLESS
+  - 🇸🇬新加坡-02 VMESS
+  - 🇸🇬新加坡-03 VLESS
+  - 🇸🇬新加坡-04 VMESS
+  - 🇸🇬新加坡-05 VMESS
+  - 🇭🇰香港-01 SS
+  - 🇭🇰香港-02 VLESS
+  - 🇭🇰香港-03 VLESS
+  - 🇭🇰香港-04 TROJAN
+  - 🇭🇰香港-05 SS
+  - 🇯🇵日本-01 VMESS
+  - 🇯🇵日本-02 SS
+  - 🇯🇵日本-03 SS
+  - 🇯🇵日本-04 SS
+  - 🇯🇵日本-05 VLESS
+  - 🇯🇵日本-06 VLESS
+  - 🇯🇵日本-07 SS
+  - 🇹🇼台湾-01 SS
+  - 🇹🇼台湾-02 SS
+  - 🇹🇼台湾-03 HTTP
+  - 🇹🇼台湾-04 ANYTLS
+  - 🇹🇼台湾-05 ANYTLS
+  - 🇹🇼台湾-06 ANYTLS
+  - 🇰🇷韩国-01 SS
+  - 🇰🇷韩国-02 SS
+  - 🇰🇷韩国-03 VMESS
+  - 🇰🇷韩国-04 VLESS
+  - 🇰🇷韩国-05 VMESS
+  - 🇰🇷韩国-06 VLESS
+  - 🇬🇧英国-01 VLESS
+  - 🇬🇧英国-02 VLESS
+  - 🇬🇧英国-03 VLESS
+  - 🇬🇧英国-04 VLESS
+  - 🇩🇪德国-01 VLESS
+  - 🇩🇪德国-02 VLESS
+  - 🇩🇪德国-03 VLESS
+  - 🇩🇪德国-04 VLESS
+  - 🇩🇪德国-05 VLESS
+  - 🇳🇱荷兰-01 VLESS
+  - 🇳🇱荷兰-02 VLESS
+  - 🇳🇱荷兰-03 VLESS
+  - 🇳🇱荷兰-04 VLESS
+  - 🇳🇱荷兰-05 VLESS
+  - 🇫🇷法国-01 VLESS
+  - 🇫🇷法国-02 SS
+  - 🇫🇷法国-03 VLESS
+  - 🇫🇷法国-04 VLESS
+  - 🇫🇷法国-05 VLESS
+  - 🇨🇦加拿大-01 VLESS
+  - 🇦🇺澳大利亚-01 VMESS
+  - 🇦🇺澳大利亚-02 SS
+  - 🇦🇺澳大利亚-03 TROJAN
+  - 🇧🇪BE-01 VLESS
+  - 🇨🇭瑞士-01 VLESS
+  - 🇪🇸西班牙-01 VLESS
+  - 🇭🇺HU-01 VLESS
+  - 🇮🇪IE-01 VLESS
+  - 🇮🇱IL-01 VLESS
+  - 🇮🇹意大利-01 VLESS
+  - 🇲🇽墨西哥-01 VLESS
+- name: 自动选择
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇺🇸美国-01 VLESS
+  - 🇺🇸美国-02 VLESS
+  - 🇺🇸美国-03 VLESS
+  - 🇺🇸美国-04 VLESS
+  - 🇺🇸美国-05 VLESS
+  - 🇺🇸美国-06 VLESS
+  - 🇺🇸美国-07 VLESS
+  - 🇺🇸美国-08 VLESS
+  - 🇺🇸美国-09 VLESS
+  - 🇺🇸美国-10 VLESS
+  - 🇺🇸美国-11 VLESS
+  - 🇺🇸美国-12 VLESS
+  - 🇺🇸美国-13 VLESS
+  - 🇺🇸美国-14 VLESS
+  - 🇺🇸美国-15 VLESS
+  - 🇸🇬新加坡-01 VLESS
+  - 🇸🇬新加坡-02 VMESS
+  - 🇸🇬新加坡-03 VLESS
+  - 🇸🇬新加坡-04 VMESS
+  - 🇸🇬新加坡-05 VMESS
+  - 🇭🇰香港-01 SS
+  - 🇭🇰香港-02 VLESS
+  - 🇭🇰香港-03 VLESS
+  - 🇭🇰香港-04 TROJAN
+  - 🇭🇰香港-05 SS
+  - 🇯🇵日本-01 VMESS
+  - 🇯🇵日本-02 SS
+  - 🇯🇵日本-03 SS
+  - 🇯🇵日本-04 SS
+  - 🇯🇵日本-05 VLESS
+  - 🇯🇵日本-06 VLESS
+  - 🇯🇵日本-07 SS
+  - 🇹🇼台湾-01 SS
+  - 🇹🇼台湾-02 SS
+  - 🇹🇼台湾-03 HTTP
+  - 🇹🇼台湾-04 ANYTLS
+  - 🇹🇼台湾-05 ANYTLS
+  - 🇹🇼台湾-06 ANYTLS
+  - 🇰🇷韩国-01 SS
+  - 🇰🇷韩国-02 SS
+  - 🇰🇷韩国-03 VMESS
+  - 🇰🇷韩国-04 VLESS
+  - 🇰🇷韩国-05 VMESS
+  - 🇰🇷韩国-06 VLESS
+  - 🇬🇧英国-01 VLESS
+  - 🇬🇧英国-02 VLESS
+  - 🇬🇧英国-03 VLESS
+  - 🇬🇧英国-04 VLESS
+  - 🇩🇪德国-01 VLESS
+  - 🇩🇪德国-02 VLESS
+  - 🇩🇪德国-03 VLESS
+  - 🇩🇪德国-04 VLESS
+  - 🇩🇪德国-05 VLESS
+  - 🇳🇱荷兰-01 VLESS
+  - 🇳🇱荷兰-02 VLESS
+  - 🇳🇱荷兰-03 VLESS
+  - 🇳🇱荷兰-04 VLESS
+  - 🇳🇱荷兰-05 VLESS
+  - 🇫🇷法国-01 VLESS
+  - 🇫🇷法国-02 SS
+  - 🇫🇷法国-03 VLESS
+  - 🇫🇷法国-04 VLESS
+  - 🇫🇷法国-05 VLESS
+  - 🇨🇦加拿大-01 VLESS
+  - 🇦🇺澳大利亚-01 VMESS
+  - 🇦🇺澳大利亚-02 SS
+  - 🇦🇺澳大利亚-03 TROJAN
+  - 🇧🇪BE-01 VLESS
+  - 🇨🇭瑞士-01 VLESS
+  - 🇪🇸西班牙-01 VLESS
+  - 🇭🇺HU-01 VLESS
+  - 🇮🇪IE-01 VLESS
+  - 🇮🇱IL-01 VLESS
+  - 🇮🇹意大利-01 VLESS
+  - 🇲🇽墨西哥-01 VLESS
+- name: 🇺🇸美国
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇺🇸美国-01 VLESS
+  - 🇺🇸美国-02 VLESS
+  - 🇺🇸美国-03 VLESS
+  - 🇺🇸美国-04 VLESS
+  - 🇺🇸美国-05 VLESS
+  - 🇺🇸美国-06 VLESS
+  - 🇺🇸美国-07 VLESS
+  - 🇺🇸美国-08 VLESS
+  - 🇺🇸美国-09 VLESS
+  - 🇺🇸美国-10 VLESS
+  - 🇺🇸美国-11 VLESS
+  - 🇺🇸美国-12 VLESS
+  - 🇺🇸美国-13 VLESS
+  - 🇺🇸美国-14 VLESS
+  - 🇺🇸美国-15 VLESS
+- name: 🇸🇬新加坡
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇸🇬新加坡-01 VLESS
+  - 🇸🇬新加坡-02 VMESS
+  - 🇸🇬新加坡-03 VLESS
+  - 🇸🇬新加坡-04 VMESS
+  - 🇸🇬新加坡-05 VMESS
+- name: 🇭🇰香港
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇭🇰香港-01 SS
+  - 🇭🇰香港-02 VLESS
+  - 🇭🇰香港-03 VLESS
+  - 🇭🇰香港-04 TROJAN
+  - 🇭🇰香港-05 SS
+- name: 🇯🇵日本
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇯🇵日本-01 VMESS
+  - 🇯🇵日本-02 SS
+  - 🇯🇵日本-03 SS
+  - 🇯🇵日本-04 SS
+  - 🇯🇵日本-05 VLESS
+  - 🇯🇵日本-06 VLESS
+  - 🇯🇵日本-07 SS
+- name: 🇹🇼台湾
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇹🇼台湾-01 SS
+  - 🇹🇼台湾-02 SS
+  - 🇹🇼台湾-03 HTTP
+  - 🇹🇼台湾-04 ANYTLS
+  - 🇹🇼台湾-05 ANYTLS
+  - 🇹🇼台湾-06 ANYTLS
+- name: 🇰🇷韩国
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇰🇷韩国-01 SS
+  - 🇰🇷韩国-02 SS
+  - 🇰🇷韩国-03 VMESS
+  - 🇰🇷韩国-04 VLESS
+  - 🇰🇷韩国-05 VMESS
+  - 🇰🇷韩国-06 VLESS
+- name: 🇬🇧英国
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇬🇧英国-01 VLESS
+  - 🇬🇧英国-02 VLESS
+  - 🇬🇧英国-03 VLESS
+  - 🇬🇧英国-04 VLESS
+- name: 🇩🇪德国
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇩🇪德国-01 VLESS
+  - 🇩🇪德国-02 VLESS
+  - 🇩🇪德国-03 VLESS
+  - 🇩🇪德国-04 VLESS
+  - 🇩🇪德国-05 VLESS
+- name: 🇳🇱荷兰
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇳🇱荷兰-01 VLESS
+  - 🇳🇱荷兰-02 VLESS
+  - 🇳🇱荷兰-03 VLESS
+  - 🇳🇱荷兰-04 VLESS
+  - 🇳🇱荷兰-05 VLESS
+- name: 🇫🇷法国
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇫🇷法国-01 VLESS
+  - 🇫🇷法国-02 SS
+  - 🇫🇷法国-03 VLESS
+  - 🇫🇷法国-04 VLESS
+  - 🇫🇷法国-05 VLESS
+- name: 🇨🇦加拿大
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇨🇦加拿大-01 VLESS
+- name: 🇦🇺澳大利亚
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇦🇺澳大利亚-01 VMESS
+  - 🇦🇺澳大利亚-02 SS
+  - 🇦🇺澳大利亚-03 TROJAN
+- name: 🇧🇪BE
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇧🇪BE-01 VLESS
+- name: 🇨🇭瑞士
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇨🇭瑞士-01 VLESS
+- name: 🇪🇸西班牙
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇪🇸西班牙-01 VLESS
+- name: 🇭🇺HU
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇭🇺HU-01 VLESS
+- name: 🇮🇪IE
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇮🇪IE-01 VLESS
+- name: 🇮🇱IL
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇮🇱IL-01 VLESS
+- name: 🇮🇹意大利
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇮🇹意大利-01 VLESS
+- name: 🇲🇽墨西哥
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇲🇽墨西哥-01 VLESS
+rules:
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- DOMAIN-SUFFIX,cn,DIRECT
+- MATCH,节点选择
