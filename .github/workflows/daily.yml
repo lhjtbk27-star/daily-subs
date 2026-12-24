@@ -1,0 +1,109 @@
+name: Daily subscription test
+
+on:
+  schedule:
+    # 00:50 UTC = 08:50 Asia/Taipei
+    - cron: '50 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-subs
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies and mihomo
+        run: |
+          pip install pyyaml
+          mkdir -p bin
+          curl -fsSL -o bin/mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-amd64-compatible-v1.19.35.gz
+          gzip -dc bin/mihomo.gz > bin/mihomo
+          chmod +x bin/mihomo
+          ./bin/mihomo -v
+
+      - name: Test nodes and publish daily pack
+        env:
+          PROXY_SUBS_BASE: ${{ github.workspace }}
+          MIHOMO_BIN: ${{ github.workspace }}/bin/mihomo
+        run: |
+          set -u
+          DATE="$(TZ=Asia/Taipei date +%F)"
+          echo "Taipei date: $DATE"
+          mkdir -p work/out
+          set +e
+          python3 scripts/pipeline.py sources.txt work 2500
+          PIPELINE_RC=$?
+          set -e
+          rm -f work/test-config.yaml
+          FINAL=0
+          if [ -f work/final.json ]; then
+            FINAL="$(python3 -c 'import json; print(len(json.load(open("work/final.json"))))')"
+          fi
+          echo "pipeline rc=$PIPELINE_RC final=$FINAL"
+          UPDATED=false
+          NOTE=""
+          if [ "$PIPELINE_RC" -ne 0 ]; then
+            NOTE="pipeline failed (rc=$PIPELINE_RC); previous clash.yaml/loon.txt kept"
+          elif [ "$FINAL" -lt 20 ]; then
+            NOTE="only $FINAL usable nodes (<20); previous clash.yaml/loon.txt kept"
+          else
+            python3 scripts/build_outputs.py "work/final.json" "$DATE" work/out
+            ./bin/mihomo -t -d work -f "work/out/ClashVerge-$DATE.yaml"
+            cp "work/out/ClashVerge-$DATE.yaml" clash.yaml
+            cp "work/out/Loon-$DATE.txt" loon.txt
+            UPDATED=true
+            NOTE="daily pack updated"
+          fi
+          DATE="$DATE" UPDATED="$UPDATED" NOTE="$NOTE" python3 - <<'PY'
+          import collections, datetime, json, os
+              "date": os.environ["DATE"],
+              "updated_at": datetime.datetime.now(
+                  datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec="seconds"),
+              "ok": os.environ["UPDATED"] == "true",
+                  "note": os.environ["NOTE"],
+          }
+          try:
+              report = json.load(open("work/report.json"))
+              status.update({ 
+                "sources": len(report.get("links", [])),
+                "sources_ok": sum(1 for s in report.get("links", []) if s.get("nodes", 0) > 0),
+                  "deduped": report.get("deduped"),
+                  "tested": report.get("tested"),
+                  "delay_ok": report.get("delay_ok"),
+                  "exit_checked": report.get("exit_checked"),
+                  "final": len(report.get("final", [])),
+                  "by_country": dict(collections.Counter(
+                      c.get("exit") for c in report.get("final", []))),
+              })
+          except Exception as e:
+              status["report_error"] : f"{type(e).__name}: {e}"
+          json.dump(status, open("status.json", "w"), ensure_ascii=False, indent=1)
+          print(json.dumps(status, ensure_ascii=False))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clash.yaml loon.txt status.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Daily subscription update $DATE"
+            git push
+          fi
+          if [ "$PIPELINE_RC" -ne 0 ]; then
+            echo::error::pipeline failed with rc=$PIPELINE_RC; status.json was still updated"
+            exit 1
+          fi
