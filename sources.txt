@@ -1,0 +1,12 @@
+# Fixed public subscription sources for the daily GitHub Actions test run.
+# One URL per line. Public free nodes only; no private nodes or credentials here.
+https://raw.githubusercontent.com/lemonnova/free-clash-nodes/main/clash.yaml
+https://raw.githubusercontent.com/Komeiji6/Clash-config/main/cmfa-merged-config.yaml
+https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/refs/heads/main/Best-Results/clash.yaml
+https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml
+https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub
+https://raw.githubusercontent.com/ts-sf/fly/main/clash
+https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml
+https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt
+https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub
+https://raw.githubusercontent.com/mfuu/FreeProxies/master/sub
