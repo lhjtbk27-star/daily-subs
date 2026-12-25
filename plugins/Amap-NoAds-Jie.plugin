@@ -1,0 +1,36 @@
+#!name=高德地图去广告·杰版
+#!desc=只拦真广告：开屏、打车横幅/弹窗、搜索广告、附近运营活动。恢复首页资讯、完整工具栏、「我的」页入口、地点详情、消息与搜索推荐，不做白名单式精简。V1（2026-12-26），参考可莉版接口精简重写。
+#!openUrl=https://apps.apple.com/app/id461703208
+#!author=momo
+#!tag=去广告
+#!loon_version=3.4.0(962)
+#!icon=https://hub.kelee.one/icons/app/Amap.png
+#!date=2026-12-26
+
+[Rewrite]
+# 开屏广告
+request if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\?/i then reject_dict(200)
+
+# 配置文件：只删广告/开屏/弹窗类配置，钱包、优惠券、首页配置、评论、小商家等全部保留
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1\?/i then response.json.delete(["data.adStatementConfig", "data.adCustomerRetainArchitecture", "data.adImEntryConfig", "data.adVenueConfig", "data.adPerfSwitch", "data.EndNaviC3AdCard", "data.infoCpcReport", "data.splashscreen", "data.SplashScreenControl", "data.splashview_config", "data.marketing_resource_config", "data.nearby_business_popup", "data.shortcut_popup_frequency", "data.tel_retention_popup"])
+
+# 搜索 - 工具栏红点角标文字清空（不删工具本身）
+response if ${url} ~= /^https:\/\/info\.amap\.com\/ws\/c3frontend\/af-search\/search\?/i then response.json.jq("if (try (.data.modules.quickLink.data.list | type) catch null) == \"array\" then .data.modules.quickLink.data.list |= map(if type == \"object\" and (.badge | type) == \"object\" and (.badge | has(\"text\")) then .badge.text = \"\" else . end) else . end")
+
+# 打车 - 推广资源
+request if ${url} ~= /^https:\/\/m5-zb\.amap\.com\/ws\/promotion-web\/resource(\/home)?\?/i then reject_dict(200)
+
+# 打车 - 横幅皮肤、工具箱气泡、弹窗（工具箱内容全部保留）
+response if ${url} ~= /^https:\/\/m5-zb\.amap\.com\/ws\/boss\/car\/order\/content_info\?/i then response.json.delete(["data.lubanData.skin", "data.lubanData.kingToolBoxBubble", "data.lubanData.popup"])
+
+# 打车 - 顺风车桌面 banner
+response if ${url} ~= /^https:\/\/m5-zb\.amap\.com\/ws\/amap\/hitch\/passenger\/content_info\?/i then response.json.delete("data.lubanData.banner")
+
+# 地点 - 附近运营活动
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/smartui\/near_recommend\?/i then response.json.delete("data.operation_activity")
+
+# 地点 - 搜索广告
+request if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/search_business\/process\/marketingOperationStructured\?/i then reject_dict(200)
+
+[MitM]
+hostname=m5.amap.com, m5-zb.amap.com, info.amap.com
