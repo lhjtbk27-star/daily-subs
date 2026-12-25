@@ -5,14 +5,6 @@ log-level: info
 ipv6: false
 proxies:
 - name: 🇺🇸美国-实测01
-  type: anytls
-  server: 177.2.20.245
-  port: 35754
-  password: f3153267-c42e-44fc-ae94-b625701af006
-  udp: true
-  sni: www.lamer.com
-  skip-cert-verify: true
-- name: 🇺🇸美国-实测02
   type: vless
   server: 140.174.60.5
   port: 443
@@ -25,7 +17,7 @@ proxies:
   reality-opts:
     public-key: yDDYTYtkbUzQX8ednwVfTzTr82b4ZyAumHxXO9rHRRI
     short-id: 203a26ad1f416a64
-- name: 🇺🇸美国-实测03
+- name: 🇺🇸美国-实测02
   type: vless
   server: 216.106.176.112
   port: 52014
@@ -39,7 +31,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-- name: 🇺🇸美国-实测04
+- name: 🇺🇸美国-实测03
   type: vless
   server: 108.181.14.35
   port: 443
@@ -52,16 +44,7 @@ proxies:
   reality-opts:
     public-key: grv-cXqC1lkiff7RHIdylDZXBFowubLzG7i9CndZjgg
     short-id: f31e089fd01a4285
-- auth: 0c89122e-8757-4e76-bae2-c3b47d581b53
-  name: 🇭🇰香港-实测01
-  password: 0c89122e-8757-4e76-bae2-c3b47d581b53
-  port: 8443
-  server: 204.115.18.151
-  skip-cert-verify: true
-  sni: hk01.static-s3.org
-  tls: false
-  type: hysteria2
-- name: 🇭🇰香港-实测02
+- name: 🇭🇰香港-实测01
   type: vless
   server: 191.223.39.79
   port: 443
@@ -74,6 +57,14 @@ proxies:
   reality-opts:
     public-key: pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM
     short-id: c6b71ca78e0b8edf
+- name: 🇭🇰香港-实测02
+  type: anytls
+  server: 177.2.20.245
+  port: 35754
+  password: f3153267-c42e-44fc-ae94-b625701af006
+  udp: true
+  sni: www.lamer.com
+  skip-cert-verify: true
 - name: 🇸🇬新加坡-实测01
   type: ss
   server: 13.229.94.83
@@ -114,7 +105,33 @@ proxies:
   reality-opts:
     public-key: L2PXlm7SPJfrbtRYr_AFKBurqhnI3K8HCRa9udBgcxw
     short-id: 6fe1b8edbe2e29e7
-- name: 🇯🇵日本-实测02
+- client-fingerprint: chrome
+  name: 🇹🇼台湾-实测01
+  password: 0324fbc29561
+  port: 443
+  server: a54ge.df6h451rh.xin
+  skip-cert-verify: true
+  sni: docs.microsoft.com
+  type: anytls
+  udp: true
+- name: 🇰🇷韩国-实测01
+  type: anytls
+  server: 177.2.20.245
+  port: 36779
+  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
+  udp: true
+  sni: www.lamer.com
+  skip-cert-verify: true
+- auth: 0c89122e-8757-4e76-bae2-c3b47d581b53
+  name: 🌐未核实-实测01
+  password: 0c89122e-8757-4e76-bae2-c3b47d581b53
+  port: 8443
+  server: 204.115.18.151
+  skip-cert-verify: true
+  sni: hk01.static-s3.org
+  tls: false
+  type: hysteria2
+- name: 🌐未核实-实测02
   type: vless
   server: 172.105.197.24
   port: 443
@@ -130,16 +147,7 @@ proxies:
   reality-opts:
     public-key: EfNOl6-YAuW-WSg7Op-1YOqKZV9emIuLwH8YPhzc7ms
     short-id: 772bef67
-- client-fingerprint: chrome
-  name: 🇹🇼台湾-实测01
-  password: 0324fbc29561
-  port: 443
-  server: a54ge.df6h451rh.xin
-  skip-cert-verify: true
-  sni: docs.microsoft.com
-  type: anytls
-  udp: true
-- name: 🇰🇷韩国-实测01
+- name: 🌐未核实-实测03
   type: hysteria2
   server: 52.79.200.27
   port: 443
@@ -147,74 +155,56 @@ proxies:
   udp: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: 🇰🇷韩国-实测02
-  type: anytls
-  server: 177.2.20.245
-  port: 36779
-  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
-  udp: true
-  sni: www.lamer.com
-  skip-cert-verify: true
 proxy-groups:
 - name: 节点选择
   type: select
   proxies:
   - 自动选择
-  - 🇺🇸美国
-  - 🇭🇰香港
-  - 🇸🇬新加坡
-  - 🇯🇵日本
-  - 🇹🇼台湾
-  - 🇰🇷韩国
   - 🇺🇸美国-实测01
   - 🇺🇸美国-实测02
   - 🇺🇸美国-实测03
-  - 🇺🇸美国-实测04
   - 🇭🇰香港-实测01
   - 🇭🇰香港-实测02
   - 🇸🇬新加坡-实测01
   - 🇸🇬新加坡-实测02
   - 🇸🇬新加坡-实测03
   - 🇯🇵日本-实测01
-  - 🇯🇵日本-实测02
   - 🇹🇼台湾-实测01
   - 🇰🇷韩国-实测01
-  - 🇰🇷韩国-实测02
+  - 🌐未核实-实测01
+  - 🌐未核实-实测02
+  - 🌐未核实-实测03
 - name: 自动选择
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
-  tolerance: 50
   proxies:
   - 🇺🇸美国-实测01
   - 🇺🇸美国-实测02
   - 🇺🇸美国-实测03
-  - 🇺🇸美国-实测04
   - 🇭🇰香港-实测01
   - 🇭🇰香港-实测02
   - 🇸🇬新加坡-实测01
   - 🇸🇬新加坡-实测02
   - 🇸🇬新加坡-实测03
   - 🇯🇵日本-实测01
-  - 🇯🇵日本-实测02
   - 🇹🇼台湾-实测01
   - 🇰🇷韩国-实测01
-  - 🇰🇷韩国-实测02
+  - 🌐未核实-实测01
+  - 🌐未核实-实测02
+  - 🌐未核实-实测03
 - name: 🇺🇸美国
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
-  tolerance: 50
   proxies:
   - 🇺🇸美国-实测01
   - 🇺🇸美国-实测02
   - 🇺🇸美国-实测03
-  - 🇺🇸美国-实测04
 - name: 🇭🇰香港
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
-  tolerance: 50
   proxies:
   - 🇭🇰香港-实测01
   - 🇭🇰香港-实测02
@@ -222,7 +212,6 @@ proxy-groups:
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
-  tolerance: 50
   proxies:
   - 🇸🇬新加坡-实测01
   - 🇸🇬新加坡-实测02
@@ -231,25 +220,28 @@ proxy-groups:
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
-  tolerance: 50
   proxies:
   - 🇯🇵日本-实测01
-  - 🇯🇵日本-实测02
 - name: 🇹🇼台湾
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
-  tolerance: 50
   proxies:
   - 🇹🇼台湾-实测01
 - name: 🇰🇷韩国
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
-  tolerance: 50
   proxies:
   - 🇰🇷韩国-实测01
-  - 🇰🇷韩国-实测02
+- name: 🌐未核实
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  proxies:
+  - 🌐未核实-实测01
+  - 🌐未核实-实测02
+  - 🌐未核实-实测03
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
 - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
