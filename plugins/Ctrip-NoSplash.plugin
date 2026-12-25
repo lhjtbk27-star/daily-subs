@@ -1,0 +1,20 @@
+#!name=携程去开屏广告（通用版）
+#!desc=屏蔽携程旅行大陆版开屏广告接口 tripAds。需开启 MitM 并完全信任 Loon 证书。此版同时去掉该接口下发的首页弹窗与信息流广告。
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Ctrip.png
+#!author=momo
+#!date=2026-12-19
+
+[Rule]
+# 广告埋点
+DOMAIN,ma-adx.ctrip.com,REJECT
+# 若插件不生效，可能是携程走 TCP 网关绕过了 HTTPS 解密。
+# 把下面两行开头的 # 去掉再导入，可强制它回退到 HTTPS：
+# DOMAIN,tcpgateway-ali2.ctrip.com,REJECT
+# DOMAIN,tcpgateway-sgp.trip.com,REJECT
+
+[Rewrite]
+^https:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/(json\/|scjson\/)?tripAds - reject-dict
+^https:\/\/m\.ctrip\.com\/restapi\/soa2\/\d+\/json\/getAdsList - reject-dict
+
+[MITM]
+hostname = m.ctrip.com

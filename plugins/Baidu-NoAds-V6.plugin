@@ -1,0 +1,108 @@
+#!name=百度去广告V6
+#!desc=V6实验：V5全部规则 + 拦搜索广告疑似域名 ada/sp1/leads/fclick，验证搜索结果是否完好
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Baidu.png
+#!author=momo
+#!date=2026-12-19
+
+[Rule]
+# 开屏下发整域（V1只拦了单个路径，V2整域）
+DOMAIN,cover.baidu.com,REJECT
+DOMAIN-SUFFIX,baichuan.baidu.com,REJECT
+DOMAIN,fcvbjbcebos.baidu.com,REJECT
+# 百度广告与埋点域名
+DOMAIN,afd.baidu.com,REJECT
+DOMAIN,als.baidu.com,REJECT
+DOMAIN,mobads.baidu.com,REJECT
+DOMAIN,mobads-logs.baidu.com,REJECT
+DOMAIN,duclick.baidu.com,REJECT
+DOMAIN,nsclick.baidu.com,REJECT
+DOMAIN,eclick.baidu.com,REJECT
+DOMAIN-SUFFIX,cpro.baidu.com,REJECT
+DOMAIN-SUFFIX,pos.baidu.com,REJECT
+DOMAIN,bgg.baidu.com,REJECT
+DOMAIN,cpro.baidustatic.com,REJECT
+DOMAIN,feed-image.baidu.com,REJECT
+DOMAIN,click-bes.baidu.com,REJECT
+DOMAIN,nadvideo2.baidu.com,REJECT
+DOMAIN,wn.pos.baidu.com,REJECT
+DOMAIN,hm.baidu.com,REJECT
+DOMAIN,dlswbr.baidu.com,REJECT
+DOMAIN,miao.baidu.com,REJECT
+DOMAIN-SUFFIX,union.baidu.com,REJECT
+DOMAIN-SUFFIX,union.baidu.cn,REJECT
+DOMAIN-SUFFIX,adscdn.baidu.com,REJECT
+DOMAIN-SUFFIX,adm.baidu.com,REJECT
+DOMAIN-SUFFIX,a.baidu.com,REJECT
+DOMAIN-SUFFIX,e.baidu.com,REJECT
+DOMAIN-SUFFIX,eiv.baidu.com,REJECT
+DOMAIN-SUFFIX,cm.baidu.com,REJECT
+DOMAIN-SUFFIX,ma.baidu.com,REJECT
+DOMAIN-SUFFIX,mssp.baidu.com,REJECT
+DOMAIN-SUFFIX,iwanad.baidu.com,REJECT
+DOMAIN-SUFFIX,wangmeng.baidu.com,REJECT
+DOMAIN-SUFFIX,yingxiao.baidu.com,REJECT
+DOMAIN-SUFFIX,znsv.baidu.com,REJECT
+# 广告素材与预配置CDN
+DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT
+DOMAIN,miniapp-ad.cdn.bcebos.com,REJECT
+# V3 新增（2026-12-20 实机日志定位）：搜索开屏素材CDN + 广告规则集收录的 bz-ipdx
+DOMAIN,search-splash.cdn.bcebos.com,REJECT
+DOMAIN-KEYWORD,search-splash,REJECT
+DOMAIN,bz-ipdx.baidu.com,REJECT
+# V4 新增（2026-12-20 逐帧日志）：ecmb.bdimg.com/tam-ogel 两次下载 213KB+126KB 疑似开屏素材预下载
+DOMAIN,ecmb.bdimg.com,REJECT
+DOMAIN,afdconf.baidu.com,REJECT
+DOMAIN-SUFFIX,miaozhen.com,REJECT
+DOMAIN,t-dsp.pinduoduo.com,REJECT
+DOMAIN,lcs.baidu.com,REJECT
+# 推送通道（开屏素材可能经推送预下发；副作用：百度推送可能受影响）
+DOMAIN-SUFFIX,tuisong.baidu.com,REJECT
+DOMAIN,sofire.baidu.com,REJECT
+# HTTPDNS（防止App绕过域名规则直连IP；强制走正常DNS）
+DOMAIN,httpsdns.baidu.com,REJECT
+DOMAIN,httpdns.baidu.com,REJECT
+DOMAIN,httpdns.baidubce.com,REJECT
+IP-CIDR,180.76.76.112/32,REJECT,no-resolve
+IP-CIDR,180.76.76.200/32,REJECT,no-resolve
+IP-CIDR,180.76.76.220/32,REJECT,no-resolve
+# 第三方广告SDK（全设备生效）
+DOMAIN-KEYWORD,pangolin,REJECT
+DOMAIN-KEYWORD,pglstatp,REJECT
+DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN-KEYWORD,sigmob,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,gdtimg.com,REJECT
+DOMAIN-SUFFIX,ugdtimg.com,REJECT
+DOMAIN-SUFFIX,adukwai.com,REJECT
+DOMAIN-SUFFIX,adkwai.com,REJECT
+DOMAIN,open.e.kuaishou.com,REJECT
+DOMAIN-SUFFIX,beizi.biz,REJECT
+DOMAIN-SUFFIX,1rtb.net,REJECT
+DOMAIN-SUFFIX,anythinktech.com,REJECT
+DOMAIN-SUFFIX,toponad.com,REJECT
+DOMAIN-SUFFIX,admobile.top,REJECT
+DOMAIN-SUFFIX,tianmu.mobi,REJECT
+DOMAIN-SUFFIX,tanx.com,REJECT
+
+# 搜索广告实验（2026-12-20 日志定位）
+DOMAIN,ada.baidu.com,REJECT
+DOMAIN,sp1.baidu.com,REJECT
+DOMAIN,leads.baidu.com,REJECT
+DOMAIN,fclick.baidu.com,REJECT
+
+[Rewrite]
+# V5 核心：开屏决策接口藏在主API域名 mbd 下（2026-12-20 01:07:11 实机日志 action=splash&cmd=2010）
+^https?:\/\/mbd\.baidu\.com\/searchbox\?action=splash - reject
+^https?:\/\/[\w.-]+\.baidu\.com\/[^?]*\?[^#]*action=splash - reject
+^https?:\/\/cover\.baidu\.com\/cover\/page\/dspSwitchAds\/ - reject
+^https?:\/\/baichuan\.baidu\.com\/rs\/adpmobile\/launch - reject
+^https?:\/\/fcvbjbcebos\.baidu\.com\/.+ - reject
+^https?:\/\/afd\.baidu\.com\/afd\/entry - reject
+^https?:\/\/als\.baidu\.com\/clog\/clog - reject
+^https?:\/\/mobads\.baidu\.com\/cpro\/ui\/mads.+ - reject
+^https?:\/\/api\d\.tuisong\.baidu\.com - reject
+^https?:\/\/[\w.-]+\.baidu\.com\/.*?ad[xs]\.php - reject
+
+[MITM]
+hostname = cover.baidu.com, baichuan.baidu.com, fcvbjbcebos.baidu.com, afd.baidu.com, als.baidu.com, mobads.baidu.com, api*.tuisong.baidu.com, mbd.baidu.com

@@ -1,0 +1,16 @@
+#!name=酷安去开屏广告
+#!desc=拦截酷安开屏广告所用的第三方广告SDK域名（穿山甲/Sigmob/优量汇）。纯域名拦截，不需要 MitM。注意：SDK域名为全设备生效，其他App的同类SDK广告也会一并被拦。
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/80/64/89/806489be-5792-e0f0-5d37-f44cae549aa3/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg
+#!author=momo
+#!date=2026-12-19
+
+[Rule]
+# 穿山甲 / Pangle
+DOMAIN-KEYWORD,pangolin,REJECT
+DOMAIN-KEYWORD,pglstatp,REJECT
+DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+# Sigmob
+DOMAIN-KEYWORD,sigmob,REJECT
+# 腾讯优量汇
+DOMAIN-SUFFIX,gdt.qq.com,REJECT

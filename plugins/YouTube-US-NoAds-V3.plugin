@@ -1,0 +1,54 @@
+#!name = YouTube美国节点去广告V3
+#!desc = 个人自用版V3：美国节点下 YouTube iOS 信息流（首页/搜索/相关推荐/Shorts）+ 播放广告（前贴片/中插）一起处理。在已实测有效的信息流版V2基础上，新增播放请求广告协商清理、initplayback 空视频应答与 googlevideo QUIC 回落（引擎：devchristian1337 开源，MIT）。需 Loon 3.5.1(983)+、MitM over HTTP/2 与 QUIC 回退保护开启、证书完全信任；只开本插件，停用 V1/V2 与其他 YouTube 插件。个别视频起播可能略慢。
+#!author = momo（响应引擎：devchristian1337）
+#!homepage = https://github.com/devchristian1337/loon-plugins
+#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YouTube.png
+#!tag = 去广告,YouTube
+#!system = iOS,iPadOS
+#!date = 2026-12-20
+#!loon_version = 3.5.1(983)
+
+[Argument]
+background_playback = switch,false,tag=后台播放（可选）,desc=切 App 或锁屏后普通视频继续出声；直播与受限内容仍由 YouTube 决定
+playback_region = select,"original","CN","HK","TW","US","JP","KR","SG","GB","DE","RU",tag=播放请求地区（保持original）,desc=只改播放请求的 gl 参数，不改出口 IP，不影响去广告
+hide_home_shorts = switch,false,tag=隐藏首页Shorts货架
+hide_shorts_everywhere = switch,false,tag=隐藏所有Shorts货架
+blocked_channels = input,"",tag=屏蔽频道（留空关闭）
+blocked_channels_url = input,"",tag=远程屏蔽名单URL（留空关闭）
+log_enabled = switch,false,tag=日志工具（保持关闭）
+log_level = select,"info","debug","warn","error",tag=日志级别
+capture_budget = select,"32","16","64",tag=日志容量MB
+quality_research = switch,false,tag=画质研究采样（保持关闭）
+
+[Rule]
+# 强制 API 与播放协商从 QUIC 回落 TCP，MitM/脚本才能处理；媒体正文不拦截
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+
+[Rewrite]
+# YouTube App 的 initplayback POST 返回 Loon 内置空视频，掐掉播放前广告协商；不读正文，正常媒体不受影响
+request if ${url} ~= /^https:\/\/[a-z0-9-]+\.googlevideo\.com\/initplayback(?:\?[^#]*)?$/i && ${request.method} == "POST" && ${request.header['User-Agent']} ~= /(?:^|\s)com\.google\.ios\.youtube\//i then reject_video(200)
+
+# 清除媒体源的 Alt-Svc 连接提示，减少被拒后的 QUIC 重试（只动响应头）
+^https://(?:[\w-]+\.)*googlevideo\.com(?::443)?/ response-header-replace Alt-Svc clear
+
+[Script]
+# 配置请求处理（Onesie 密钥缓存，播放去广告需要）
+http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/log_event(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js,requires-body=true,binary-body-mode=true,timeout=10,argument=[{log_enabled},{log_level},{capture_budget},{playback_region}],tag=YouTube配置请求US-V3
+
+# 配置响应缓存
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:config|log_event)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js,requires-body=true,binary-body-mode=true,timeout=10,argument=[{log_enabled},{log_level},{capture_budget}],tag=YouTube配置缓存US-V3
+
+# 播放请求与广告协商清理（前贴片/中插）
+http-request ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(?:player|get_watch)(?:\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/player\/ad_break(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js,requires-body=true,binary-body-mode=true,timeout=10,argument=[{log_enabled},{log_level},{capture_budget},{playback_region}],tag=YouTube播放请求US-V3
+
+# 首页 / 搜索 / 相关推荐信息流（含首页延迟下发的信息流广告）
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.)?youtube\.com)\/youtubei\/v1\/(browse|next|search)(\?[^#]*)?$ script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js,requires-body=true,binary-body-mode=true,timeout=10,argument=[{log_enabled},{log_level},{capture_budget},{hide_home_shorts},{hide_shorts_everywhere},{blocked_channels},{blocked_channels_url}],tag=YouTube信息流US-V3
+
+# 播放响应与 Shorts 信息流
+http-response ^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/(player|get_watch)(\?[^#]*)?$|^https:\/\/(?:youtubei(?:-att)?\.googleapis\.com|(?:www\.|m\.|music\.)?youtube\.com)\/youtubei\/v1\/reel\/reel_watch_sequence(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js,requires-body=true,binary-body-mode=true,timeout=10,argument=[{log_enabled},{log_level},{capture_budget},{background_playback},{quality_research}],tag=YouTube播放响应US-V3
+
+[Mitm]
+hostname = youtubei.googleapis.com, youtubei-att.googleapis.com, youtube.com, www.youtube.com, m.youtube.com, music.youtube.com, *.googlevideo.com
