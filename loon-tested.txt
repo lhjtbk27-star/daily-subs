@@ -1,29 +1,29 @@
-https://mrwdfNTD8M79LCukCieldrqZWqs%3D:exaxgqkKkd0TAMrCxeonWg%3D%3D@tw4-cdn-route.couldflare-cdn.com:443#%E5%8F%B0%E6%B9%BE%203-6MB%2Fs%2079cc83
+台湾 3-6MB/s 79cc83 = https, tw4-cdn-route.couldflare-cdn.com, 443, mrwdfNTD8M79LCukCieldrqZWqs=, exaxgqkKkd0TAMrCxeonWg==
 anytls://0324fbc29561@a54ge.df6h451rh.xin:443?sni=docs.microsoft.com&insecure=1#%E5%8F%B0%E6%B9%BE%7C%E9%9D%9E%E4%BB%A3%E7%90%86%C2%B7%E5%8E%9F%E7%94%9F%7C01
 vless://81f4e114-5a60-41b5-9038-8d742380c84f@172.105.197.24:443?encryption=none&security=reality&type=ws&sni=itunes.apple.com&fp=chrome&pbk=EfNOl6-YAuW-WSg7Op-1YOqKZV9emIuLwH8YPhzc7ms&sid=772bef67&path=%2Fws&host=itunes.apple.com#JP%20-%20zhuhai.uk
-socks5://VDJjbE0wUWxNMFE2Og%3D%3D@121.169.46.116:1090#KR%20-%20zhuhai.uk%2002
-https://154.26.138.233:443?sni=154.26.138.233&allowInsecure=1#%E6%96%B0%E5%8A%A0%E5%9D%A1%201-3MB%2Fs%200b994a
-https://154.26.138.249:443?allowInsecure=1#%E6%96%B0%E5%8A%A0%E5%9D%A1%20%3C1MB%2Fs%2023de07
-https://154.26.138.253:443?allowInsecure=1#%E6%96%B0%E5%8A%A0%E5%9D%A1%201-3MB%2Fs%20d59570
-https://154.26.139.7:443?allowInsecure=1#%E6%96%B0%E5%8A%A0%E5%9D%A1%20%3C1MB%2Fs%2028ff68
-https://154.26.138.236:443?allowInsecure=1#%E6%96%B0%E5%8A%A0%E5%9D%A1%20%3C1MB%2Fs%20e6f1f4
-https://138.199.35.207:9002?allowInsecure=1#%E7%BE%8E%E5%9B%BD%201-3MB%2Fs%2073572c
-https://null:null@138.199.35.195:9002?allowInsecure=1#%E7%BE%8E%E5%9B%BD%201-3MB%2Fs%20ded36b
-https://138.199.35.205:9002?allowInsecure=1#%E7%BE%8E%E5%9B%BD%201-3MB%2Fs%207406cb
-https://null:null@138.199.35.199:9002?allowInsecure=1#%E7%BE%8E%E5%9B%BD%201-3MB%2Fs%200d2d7a
-https://null:null@138.199.35.216:9002?allowInsecure=1#%E7%BE%8E%E5%9B%BD%201-3MB%2Fs%20e3a32f
-https://138.199.35.210:9002?allowInsecure=1#%E7%BE%8E%E5%9B%BD%201-3MB%2Fs%205882b4
-https://null:null@138.199.35.220:9002?allowInsecure=1#%E7%BE%8E%E5%9B%BD%201-3MB%2Fs%20b91c8c
-https://null:null@138.199.35.206:9002?allowInsecure=1#%E7%BE%8E%E5%9B%BD%201-3MB%2Fs%20fb5e2f
-https://138.199.35.218:9002?sni=138.199.35.218&allowInsecure=1#%E7%BE%8E%E5%9B%BD%201-3MB%2Fs%208c441a
-https://null:None@138.199.35.211:9002?allowInsecure=1#%E7%BE%8E%E5%9B%BD%201-3MB%2Fs%20e4d245
-https://138.199.35.212:9002?allowInsecure=1#%E7%BE%8E%E5%9B%BD%201-3MB%2Fs%2012a108
-https://138.199.35.209:9002?allowInsecure=1#%E7%BE%8E%E5%9B%BD%201-3MB%2Fs%20724ad1
-https://138.199.35.201:9002?allowInsecure=1#%E7%BE%8E%E5%9B%BD%201-3MB%2Fs%2092bc2e
-https://138.199.35.215:9002?sni=138.199.35.215&allowInsecure=1#%E7%BE%8E%E5%9B%BD%201-3MB%2Fs%20faf754
-https://138.199.35.196:9002?sni=138.199.35.196&allowInsecure=1#%E7%BE%8E%E5%9B%BD%201-3MB%2Fs%20b59586
-https://138.199.35.200:9002?allowInsecure=1#%E7%BE%8E%E5%9B%BD%201-3MB%2Fs%2048fa67
+KR - zhuhai.uk 02 = socks5, 121.169.46.116, 1090, VDJjbE0wUWxNMFE2Og==
+新加坡 1-3MB/s 0b994a = https, 154.26.138.233, 443, tls-name=154.26.138.233, skip-cert-verify=true
+新加坡 <1MB/s 23de07 = https, 154.26.138.249, 443, skip-cert-verify=true
+新加坡 1-3MB/s d59570 = https, 154.26.138.253, 443, skip-cert-verify=true
+新加坡 <1MB/s 28ff68 = https, 154.26.139.7, 443, skip-cert-verify=true
+新加坡 <1MB/s e6f1f4 = https, 154.26.138.236, 443, skip-cert-verify=true
+美国 1-3MB/s 73572c = https, 138.199.35.207, 9002, skip-cert-verify=true
+美国 1-3MB/s ded36b = https, 138.199.35.195, 9002, null, null, skip-cert-verify=true
+美国 1-3MB/s 7406cb = https, 138.199.35.205, 9002, skip-cert-verify=true
+美国 1-3MB/s 0d2d7a = https, 138.199.35.199, 9002, null, null, skip-cert-verify=true
+美国 1-3MB/s e3a32f = https, 138.199.35.216, 9002, null, null, skip-cert-verify=true
+美国 1-3MB/s 5882b4 = https, 138.199.35.210, 9002, skip-cert-verify=true
+美国 1-3MB/s b91c8c = https, 138.199.35.220, 9002, null, null, skip-cert-verify=true
+美国 1-3MB/s fb5e2f = https, 138.199.35.206, 9002, null, null, skip-cert-verify=true
+美国 1-3MB/s 8c441a = https, 138.199.35.218, 9002, tls-name=138.199.35.218, skip-cert-verify=true
+美国 1-3MB/s e4d245 = https, 138.199.35.211, 9002, null, None, skip-cert-verify=true
+美国 1-3MB/s 12a108 = https, 138.199.35.212, 9002, skip-cert-verify=true
+美国 1-3MB/s 724ad1 = https, 138.199.35.209, 9002, skip-cert-verify=true
+美国 1-3MB/s 92bc2e = https, 138.199.35.201, 9002, skip-cert-verify=true
+美国 1-3MB/s faf754 = https, 138.199.35.215, 9002, tls-name=138.199.35.215, skip-cert-verify=true
+美国 1-3MB/s b59586 = https, 138.199.35.196, 9002, tls-name=138.199.35.196, skip-cert-verify=true
+美国 1-3MB/s 48fa67 = https, 138.199.35.200, 9002, skip-cert-verify=true
 vmess://eyJ2IjogIjIiLCAicHMiOiAiXHU3ZjhlXHU1NmZkfFx1NGVlM1x1NzQwNlx1MDBiN1x1NTM5Zlx1NzUxZnwwMiIsICJhZGQiOiAiNjguNjcuMTk5LjQ0IiwgInBvcnQiOiAiMTI3MCIsICJpZCI6ICI1YzA0MGYxZC00NWRiLTQzYmQtOGQ0Ni1lNDk1MGU0MzM3MzUiLCAiYWlkIjogIjAiLCAic2N5IjogImF1dG8iLCAibmV0IjogInRjcCIsICJ0eXBlIjogIm5vbmUiLCAiaG9zdCI6ICJ4bWZobHB5LmNvbSIsICJwYXRoIjogIiIsICJ0bHMiOiAidGxzIiwgInNuaSI6ICJ4bWZobHB5LmNvbSJ9
 vmess://eyJ2IjogIjIiLCAicHMiOiAiXHU3ZjhlXHU1NmZkfFx1OTc1ZVx1NGVlM1x1NzQwNlx1MDBiN1x1NWU3Zlx1NjRhZHwwMiIsICJhZGQiOiAiMTg4LjIwOC40OC44IiwgInBvcnQiOiAiMTI3MCIsICJpZCI6ICI1YzA0MGYxZC00NWRiLTQzYmQtOGQ0Ni1lNDk1MGU0MzM3MzUiLCAiYWlkIjogIjAiLCAic2N5IjogImF1dG8iLCAibmV0IjogInRjcCIsICJ0eXBlIjogIm5vbmUiLCAiaG9zdCI6ICJ4bWZobHB5LmNvbSIsICJwYXRoIjogIiIsICJ0bHMiOiAidGxzIiwgInNuaSI6ICJ4bWZobHB5LmNvbSJ9
-https://null:None@138.199.35.206:9002?allowInsecure=1#US%20-%20zhuhai.uk%2002
-https://138.199.35.200:9002?allowInsecure=1#US%20-%20zhuhai.uk%2005
+US - zhuhai.uk 02 = https, 138.199.35.206, 9002, null, None, skip-cert-verify=true
+US - zhuhai.uk 05 = https, 138.199.35.200, 9002, skip-cert-verify=true
