@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-25",
+ "updated_at": "2026-12-25T09:12:45+08:00",
+ "ok": true,
+ "note": "daily pack updated",
+ "sources": 10,
+ "sources_ok": 9,
+ "deduped": 2021,
+ "tested": 2021,
+ "delay_ok": 1483,
+ "exit_checked": 142,
+ "final": 64,
+ "by_country": {
+  "US": 15,
+  "SG": 5,
+  "HK": 4,
+  "JP": 8,
+  "TW": 2,
+  "KR": 4,
+  "GB": 5,
+  "DE": 5,
+  "NL": 5,
+  "FR": 5,
+  "CA": 5,
+  "ID": 1
+ }
+}
