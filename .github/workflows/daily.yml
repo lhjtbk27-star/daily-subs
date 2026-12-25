@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -56,31 +58,54 @@ jobs:
           echo "pipeline rc=$PIPELINE_RC final=$FINAL"
           UPDATED=false
           NOTE=""
-          if [ "$PIPELINE_RC" -ne 0 ]; then
+          FAIL_RC=0
+          if [ "$PIPELINE_RC" -ne 0 ] || [ ! -f work/report.json ]; then
             NOTE="pipeline failed (rc=$PIPELINE_RC); previous clash.yaml/loon.txt kept"
+            FAIL_RC=1
           elif [ "$FINAL" -lt 20 ]; then
             NOTE="only $FINAL usable nodes (<20); previous clash.yaml/loon.txt kept"
           else
+            # Never let a build/validation failure abort before status.json
+            # is written and pushed: capture each stage's exit code instead.
+            set +e
             python3 scripts/build_outputs.py "work/final.json" "$DATE" work/out
-            ./bin/mihomo -t -d work -f "work/out/ClashVerge-$DATE.yaml"
-            cp "work/out/ClashVerge-$DATE.yaml" clash.yaml
-            cp "work/out/Loon-$DATE.txt" loon.txt
-            UPDATED=true
-            NOTE="daily pack updated"
+            BUILD_RC=$?
+            MIHOMO_RC=0
+            CP_RC=0
+            if [ "$BUILD_RC" -eq 0 ]; then
+              ./bin/mihomo -t -d work -f "work/out/ClashVerge-$DATE.yaml"
+              MIHOMO_RC=$?
+            fi
+            if [ "$BUILD_RC" -eq 0 ] && [ "$MIHOMO_RC" -eq 0 ]; then
+              cp "work/out/ClashVerge-$DATE.yaml" clash.yaml && \
+                cp "work/out/Loon-$DATE.txt" loon.txt
+              CP_RC=$?
+            fi
+            set -e
+            echo "build rc=$BUILD_RC mihomo-test rc=$MIHOMO_RC cp rc=$CP_RC"
+            if [ "$BUILD_RC" -ne 0 ] || [ "$MIHOMO_RC" -ne 0 ] || [ "$CP_RC" -ne 0 ]; then
+              NOTE="publish stage failed (build=$BUILD_RC mihomo=$MIHOMO_RC cp=$CP_RC); previous clash.yaml/loon.txt kept"
+              FAIL_RC=1
+              git checkout -- clash.yaml loon.txt 2>/dev/null || true
+            else
+              UPDATED=true
+              NOTE="daily pack updated"
+            fi
           fi
           DATE="$DATE" UPDATED="$UPDATED" NOTE="$NOTE" python3 - <<'PY'
           import collections, datetime, json, os
+          status = {
               "date": os.environ["DATE"],
               "updated_at": datetime.datetime.now(
                   datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec="seconds"),
               "ok": os.environ["UPDATED"] == "true",
-                  "note": os.environ["NOTE"],
+              "note": os.environ["NOTE"],
           }
           try:
               report = json.load(open("work/report.json"))
-              status.update({ 
-                "sources": len(report.get("links", [])),
-                "sources_ok": sum(1 for s in report.get("links", []) if s.get("nodes", 0) > 0),
+              status.update({
+                  "sources": len(report.get("links", [])),
+                  "sources_ok": sum(1 for s in report.get("links", []) if s.get("nodes", 0) > 0),
                   "deduped": report.get("deduped"),
                   "tested": report.get("tested"),
                   "delay_ok": report.get("delay_ok"),
@@ -90,7 +115,7 @@ jobs:
                       c.get("exit") for c in report.get("final", []))),
               })
           except Exception as e:
-              status["report_error"] : f"{type(e).__name}: {e}"
+              status["report_error"] = f"{type(e).__name__}: {e}"
           json.dump(status, open("status.json", "w"), ensure_ascii=False, indent=1)
           print(json.dumps(status, ensure_ascii=False))
           PY
@@ -101,9 +126,9 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "Daily subscription update $DATE"
-            git push
+            git push origin HEAD:main
           fi
-          if [ "$PIPELINE_RC" -ne 0 ]; then
-            echo::error::pipeline failed with rc=$PIPELINE_RC; status.json was still updated"
+          if [ "$FAIL_RC" -ne 0 ]; then
+            echo "::error::$NOTE (status.json was still updated)"
             exit 1
           fi
