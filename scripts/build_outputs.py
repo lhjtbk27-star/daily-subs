@@ -81,6 +81,29 @@ def make_uri(p, name):
                 q['host'] = ws['headers']['Host']
             return (f"vless://{p['uuid']}@{server}:{port}?"
                     f"{urllib.parse.urlencode(q)}#{frag}")
+        if t in ('anytls', 'hysteria2'):
+            q = {}
+            if p.get('sni') or p.get('servername'):
+                q['sni'] = p.get('sni') or p.get('servername')
+            if p.get('skip-cert-verify'):
+                q['insecure'] = '1'
+            if t == 'hysteria2' and p.get('obfs'):
+                q['obfs'] = p['obfs']
+                if p.get('obfs-password'):
+                    q['obfs-password'] = p['obfs-password']
+            qs = ('?' + urllib.parse.urlencode(q)) if q else ''
+            return (f"{t}://{urllib.parse.quote(str(p.get('password', '')), safe='')}"
+                    f"@{server}:{port}{qs}#{frag}")
+        if t == 'tuic':
+            q = {}
+            if p.get('sni'):
+                q['sni'] = p['sni']
+            if p.get('skip-cert-verify'):
+                q['allow_insecure'] = '1'
+            qs = ('?' + urllib.parse.urlencode(q)) if q else ''
+            return (f"tuic://{p.get('uuid', '')}:"
+                    f"{urllib.parse.quote(str(p.get('password', '')), safe='')}"
+                    f"@{server}:{port}{qs}#{frag}")
         if t == 'socks5':
             cred = ''
             if p.get('username'):

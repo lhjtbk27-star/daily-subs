@@ -4,12 +4,34 @@ mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🇺🇸美国-精选01
-  type: vless
-  server: 173.232.182.16
-  port: 52014
+- name: 🇺🇸美国-实测01
+  type: anytls
+  server: 177.2.20.245
+  port: 35754
+  password: f3153267-c42e-44fc-ae94-b625701af006
   udp: true
+  sni: www.lamer.com
+  skip-cert-verify: true
+- name: 🇺🇸美国-实测02
+  type: vless
+  server: 140.174.60.5
+  port: 443
+  uuid: 1fc77a9a-def5-4dd1-8700-d588f630190a
+  udp: true
+  network: tcp
+  tls: true
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: yDDYTYtkbUzQX8ednwVfTzTr82b4ZyAumHxXO9rHRRI
+    short-id: 203a26ad1f416a64
+- name: 🇺🇸美国-实测03
+  type: vless
+  server: 216.106.176.112
+  port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  network: tcp
   flow: xtls-rprx-vision
   tls: true
   servername: cloudflare.com
@@ -17,206 +39,122 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-- name: 🇺🇸美国-精选02
+- name: 🇺🇸美国-实测04
   type: vless
-  server: 15.204.97.219
-  port: 23576
+  server: 108.181.14.35
+  port: 443
+  uuid: 0c537c79-8bf2-450b-a713-6cbe938df91c
   udp: true
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  flow: xtls-rprx-vision
-  tls: true
-  servername: fuck.rkn
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: '01'
-- name: 🇺🇸美国-精选03
-  type: vless
-  server: 173.232.182.169
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: 🇺🇸美国-精选04
-  type: vless
-  server: 216.122.186.34
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: 🇺🇸美国-精选05
-  server: 68.67.199.43
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
   network: tcp
-- name: 🇺🇸美国-精选06
-  server: 68.67.199.106
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
   tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 🇺🇸美国-精选07
-  type: vless
-  server: 173.232.182.133
-  port: 52014
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
+  servername: www.cloudflare.com
   client-fingerprint: chrome
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: 🇺🇸美国-精选08
+    public-key: grv-cXqC1lkiff7RHIdylDZXBFowubLzG7i9CndZjgg
+    short-id: f31e089fd01a4285
+- auth: 0c89122e-8757-4e76-bae2-c3b47d581b53
+  name: 🇭🇰香港-实测01
+  password: 0c89122e-8757-4e76-bae2-c3b47d581b53
+  port: 8443
+  server: 204.115.18.151
+  skip-cert-verify: true
+  sni: hk01.static-s3.org
+  tls: false
+  type: hysteria2
+- name: 🇭🇰香港-实测02
   type: vless
-  server: 188.114.98.0
+  server: 191.223.39.79
   port: 443
   udp: true
-  uuid: b1671405-ffaa-4aed-811b-40855d3be66a
-  tls: true
-  servername: usa.fortunate.de5.net
-  client-fingerprint: firefox
-  alpn:
-  - h2
-  network: xhttp
-- name: 🇭🇰香港-精选01
-  type: ss
-  server: 151.247.44.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇭🇰香港-精选02
-  type: ss
-  server: 151.247.44.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇸🇬新加坡-精选01
-  server: 178.83.114.53
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: 🇸🇬新加坡-精选02
-  type: vless
-  server: 149.88.106.72
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  uuid: a406f62a-d043-4660-8ea2-4501462e8032
   flow: xtls-rprx-vision
   tls: true
+  servername: www.17173.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM
+    short-id: c6b71ca78e0b8edf
+- name: 🇸🇬新加坡-实测01
+  type: ss
+  server: 13.229.94.83
+  port: 8443
+  cipher: chacha20-ietf-poly1305
+  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  udp: true
+- name: 🇸🇬新加坡-实测02
+  type: ss
+  server: 91.124.168.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇸🇬新加坡-实测03
+  type: vless
+  server: 91.124.168.7
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
   servername: cloudflare.com
-  sni: cloudflare.com
-  skip-cert-verify: false
   client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: 🇸🇬新加坡-精选03
-  type: vmess
-  server: 178.83.114.26
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇯🇵日本-精选01
-  server: 82.47.148.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
   flow: xtls-rprx-vision
-  servername: cloudflare.com
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-- name: 🇯🇵日本-精选02
-  type: trojan
-  server: 94.177.131.173
+- name: 🇯🇵日本-实测01
+  type: vless
+  server: 172.81.96.29
   port: 443
-  password: UX82473651
   udp: true
-  sni: logical-kodiak.otter826.click
+  uuid: bea9bffa-cac4-495a-9e69-ac29a4271b45
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.17173.com
   client-fingerprint: chrome
-- name: 🇹🇼台湾-精选01
-  type: ss
-  server: 136.176.200.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
+  reality-opts:
+    public-key: L2PXlm7SPJfrbtRYr_AFKBurqhnI3K8HCRa9udBgcxw
+    short-id: 6fe1b8edbe2e29e7
+- name: 🇯🇵日本-实测02
+  type: vless
+  server: 172.105.197.24
+  port: 443
+  uuid: 81f4e114-5a60-41b5-9038-8d742380c84f
+  tls: true
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+  reality-opts:
+    public-key: EfNOl6-YAuW-WSg7Op-1YOqKZV9emIuLwH8YPhzc7ms
+    short-id: 772bef67
 - client-fingerprint: chrome
-  name: 🇹🇼台湾-精选02
+  name: 🇹🇼台湾-实测01
   password: 0324fbc29561
   port: 443
-  server: mfjh645drfj1dr6j5.df6h451rh.xin
-  servername: px.ads.linkedin.com
+  server: a54ge.df6h451rh.xin
   skip-cert-verify: true
-  sni: px.ads.linkedin.com
-  tls: true
+  sni: docs.microsoft.com
   type: anytls
-- name: 🇹🇼台湾-精选03
-  type: ss
-  server: 136.176.200.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇬🇧英国-精选01
-  port: 4443
-  server: 57.129.131.200
-  tls: false
-  type: vless
-  uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
-- name: 🇫🇷法国-精选01
-  type: ss
-  server: 79.127.134.247
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇰🇷韩国-实测01
+  type: hysteria2
+  server: 52.79.200.27
+  port: 443
+  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
   udp: true
+  sni: www.bing.com
+  skip-cert-verify: true
+- name: 🇰🇷韩国-实测02
+  type: anytls
+  server: 177.2.20.245
+  port: 36779
+  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
+  udp: true
+  sni: www.lamer.com
+  skip-cert-verify: true
 proxy-groups:
 - name: 节点选择
   type: select
@@ -227,116 +165,91 @@ proxy-groups:
   - 🇸🇬新加坡
   - 🇯🇵日本
   - 🇹🇼台湾
-  - 🇫🇷法国
-  - 🇬🇧英国
-  - 🇺🇸美国-精选01
-  - 🇺🇸美国-精选02
-  - 🇺🇸美国-精选03
-  - 🇺🇸美国-精选04
-  - 🇺🇸美国-精选05
-  - 🇺🇸美国-精选06
-  - 🇺🇸美国-精选07
-  - 🇺🇸美国-精选08
-  - 🇭🇰香港-精选01
-  - 🇭🇰香港-精选02
-  - 🇸🇬新加坡-精选01
-  - 🇸🇬新加坡-精选02
-  - 🇸🇬新加坡-精选03
-  - 🇯🇵日本-精选01
-  - 🇯🇵日本-精选02
-  - 🇹🇼台湾-精选01
-  - 🇹🇼台湾-精选02
-  - 🇹🇼台湾-精选03
-  - 🇬🇧英国-精选01
-  - 🇫🇷法国-精选01
+  - 🇰🇷韩国
+  - 🇺🇸美国-实测01
+  - 🇺🇸美国-实测02
+  - 🇺🇸美国-实测03
+  - 🇺🇸美国-实测04
+  - 🇭🇰香港-实测01
+  - 🇭🇰香港-实测02
+  - 🇸🇬新加坡-实测01
+  - 🇸🇬新加坡-实测02
+  - 🇸🇬新加坡-实测03
+  - 🇯🇵日本-实测01
+  - 🇯🇵日本-实测02
+  - 🇹🇼台湾-实测01
+  - 🇰🇷韩国-实测01
+  - 🇰🇷韩国-实测02
 - name: 自动选择
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇺🇸美国-精选01
-  - 🇺🇸美国-精选02
-  - 🇺🇸美国-精选03
-  - 🇺🇸美国-精选04
-  - 🇺🇸美国-精选05
-  - 🇺🇸美国-精选06
-  - 🇺🇸美国-精选07
-  - 🇺🇸美国-精选08
-  - 🇭🇰香港-精选01
-  - 🇭🇰香港-精选02
-  - 🇸🇬新加坡-精选01
-  - 🇸🇬新加坡-精选02
-  - 🇸🇬新加坡-精选03
-  - 🇯🇵日本-精选01
-  - 🇯🇵日本-精选02
-  - 🇹🇼台湾-精选01
-  - 🇹🇼台湾-精选02
-  - 🇹🇼台湾-精选03
-  - 🇬🇧英国-精选01
-  - 🇫🇷法国-精选01
+  - 🇺🇸美国-实测01
+  - 🇺🇸美国-实测02
+  - 🇺🇸美国-实测03
+  - 🇺🇸美国-实测04
+  - 🇭🇰香港-实测01
+  - 🇭🇰香港-实测02
+  - 🇸🇬新加坡-实测01
+  - 🇸🇬新加坡-实测02
+  - 🇸🇬新加坡-实测03
+  - 🇯🇵日本-实测01
+  - 🇯🇵日本-实测02
+  - 🇹🇼台湾-实测01
+  - 🇰🇷韩国-实测01
+  - 🇰🇷韩国-实测02
 - name: 🇺🇸美国
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇺🇸美国-精选01
-  - 🇺🇸美国-精选02
-  - 🇺🇸美国-精选03
-  - 🇺🇸美国-精选04
-  - 🇺🇸美国-精选05
-  - 🇺🇸美国-精选06
-  - 🇺🇸美国-精选07
-  - 🇺🇸美国-精选08
+  - 🇺🇸美国-实测01
+  - 🇺🇸美国-实测02
+  - 🇺🇸美国-实测03
+  - 🇺🇸美国-实测04
 - name: 🇭🇰香港
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇭🇰香港-精选01
-  - 🇭🇰香港-精选02
+  - 🇭🇰香港-实测01
+  - 🇭🇰香港-实测02
 - name: 🇸🇬新加坡
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇸🇬新加坡-精选01
-  - 🇸🇬新加坡-精选02
-  - 🇸🇬新加坡-精选03
+  - 🇸🇬新加坡-实测01
+  - 🇸🇬新加坡-实测02
+  - 🇸🇬新加坡-实测03
 - name: 🇯🇵日本
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇯🇵日本-精选01
-  - 🇯🇵日本-精选02
+  - 🇯🇵日本-实测01
+  - 🇯🇵日本-实测02
 - name: 🇹🇼台湾
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇹🇼台湾-精选01
-  - 🇹🇼台湾-精选02
-  - 🇹🇼台湾-精选03
-- name: 🇫🇷法国
+  - 🇹🇼台湾-实测01
+- name: 🇰🇷韩国
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇫🇷法国-精选01
-- name: 🇬🇧英国
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  proxies:
-  - 🇬🇧英国-精选01
+  - 🇰🇷韩国-实测01
+  - 🇰🇷韩国-实测02
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
 - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
