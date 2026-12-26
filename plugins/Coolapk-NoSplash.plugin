@@ -2,7 +2,7 @@
 #!desc=拦截酷安开屏广告所用的第三方广告SDK域名（穿山甲/Sigmob/优量汇）。纯域名拦截，不需要 MitM。注意：SDK域名为全设备生效，其他App的同类SDK广告也会一并被拦。
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/80/64/89/806489be-5792-e0f0-5d37-f44cae549aa3/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg
 #!author=momo
-#!date=2026-12-19
+#!date=2026-12-26
 
 [Rule]
 # 穿山甲 / Pangle
@@ -14,3 +14,11 @@ DOMAIN-SUFFIX,pangle.io,REJECT
 DOMAIN-KEYWORD,sigmob,REJECT
 # 腾讯优量汇
 DOMAIN-SUFFIX,gdt.qq.com,REJECT
+
+[Rewrite]
+# 开屏决策在酷安自己的 init 接口里（2026-12-26 日志实证：无SDK请求仍出全屏倒计时广告）
+# 删已知开屏实体 + 模板/标题含开屏特征的实体，含嵌套 entities
+response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/main\/init/i then response.json.jq(".data |= map(select((.entityId? | [944,945,6390] | index(.) | not) and (((.entityTemplate // \"\") | test(\"splash|fullscreen|sponsor\";\"i\")) | not) and (((.title // \"\") | test(\"开屏\")) | not)) | if .entities? then .entities |= map(select((((.entityTemplate // \"\") | test(\"splash|fullscreen|sponsor\";\"i\")) | not) and (((.title // \"\") | test(\"开屏\")) | not))) else . end)")
+
+[MitM]
+hostname=api.coolapk.com
