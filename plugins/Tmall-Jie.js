@@ -487,7 +487,7 @@
         if(Array.isArray(v)){
           const kept=v.filter(x=>{
             if(x&&typeof x==='object'){const str=JSON.stringify(x);
-              if(str.length<1000&&/借钱|万可借/.test(str)&&!/红包|优惠券|快递/.test(str)){changed=true;return false;}}
+              if(str.length<6000&&/借钱|万可借/.test(str)&&!/红包|优惠券|快递/.test(str)){changed=true;return false;}}
             return true;});
           kept.forEach(jieWalk);return kept;
         }
