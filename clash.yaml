@@ -8,151 +8,193 @@ proxies:
   name: 🇺🇸美国-01 SS
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 38.68.134.131
+  server: 173.232.201.54
   type: ss
   udp: true
 - cipher: aes-256-gcm
   name: 🇺🇸美国-02 SS
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 167.88.62.39
+  server: 173.232.201.9
   type: ss
   udp: true
 - cipher: aes-256-gcm
   name: 🇺🇸美国-03 SS
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 173.232.182.162
+  server: 45.86.50.9
   type: ss
   udp: true
-- cipher: aes-256-gcm
-  name: 🇺🇸美国-04 SS
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 173.232.182.144
-  type: ss
+- alterId: 0
+  cipher: auto
+  name: 🇺🇸美国-04 VMESS
+  network: tcp
+  port: 11371
+  server: 173.232.201.15
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
   udp: true
-- cipher: aes-256-gcm
-  name: 🇺🇸美国-05 SS
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 173.232.182.135
-  type: ss
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: 🇺🇸美国-05 VMESS
+  network: tcp
+  port: 11371
+  server: 173.232.201.60
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
   udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
   name: 🇺🇸美国-06 SS
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 38.68.134.232
+  server: 38.143.66.204
   type: ss
   udp: true
-- cipher: aes-256-gcm
-  name: 🇺🇸美国-07 SS
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 173.232.182.180
-  type: ss
+- alterId: 0
+  cipher: auto
+  name: 🇺🇸美国-07 VMESS
+  network: raw
+  port: 1270
+  server: 173.232.201.26
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
   udp: true
-- cipher: aes-256-gcm
-  name: 🇺🇸美国-08 SS
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 173.232.182.81
-  type: ss
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- client-fingerprint: random
+  flow: xtls-rprx-vision
+  name: 🇺🇸美国-08 VLESS
+  network: tcp
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  server: 173.232.201.34
+  servername: cloudflare.com
+  tls: true
+  type: vless
   udp: true
-- cipher: aes-256-gcm
-  name: 🇺🇸美国-09 SS
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 38.68.134.239
-  type: ss
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+- client-fingerprint: random
+  flow: xtls-rprx-vision
+  name: 🇺🇸美国-09 VLESS
+  network: tcp
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  server: 45.86.50.16
+  servername: cloudflare.com
+  tls: true
+  type: vless
   udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
 - cipher: aes-256-gcm
   name: 🇺🇸美国-10 SS
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 167.88.62.68
+  server: 15.204.107.31
   type: ss
   udp: true
-- cipher: aes-256-gcm
-  name: 🇺🇸美国-11 SS
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 38.68.134.94
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: 🇺🇸美国-12 SS
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 38.68.134.29
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: 🇺🇸美国-13 SS
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 167.88.62.120
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: 🇺🇸美国-14 SS
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 173.232.182.126
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: 🇺🇸美国-15 SS
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 167.88.62.206
-  type: ss
-  udp: true
-- name: 🇸🇬新加坡-01 VLESS
-  type: vless
-  server: 104.18.37.154
-  port: 443
-  udp: true
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+- alterId: 0
+  cipher: auto
+  name: 🇺🇸美国-11 VMESS
+  network: tcp
+  port: 1270
+  server: 15.204.106.100
+  servername: xmfhlpy.com
+  skip-cert-verify: false
   tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- client-fingerprint: chrome
+  name: 🇺🇸美国-12 VLESS
+  network: tcp
+  port: 80
+  reality-opts:
+    public-key: eNKogugQcLeYNThGzdlaD07Gc1aYyxnOUBRCAy6kaxs
+    short-id: badc3dc14ab0
+  server: 15.204.73.189
+  servername: journalofbigdata.springeropen.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 46eb36a9-1ac0-4127-9c62-671c55e6f3da
+- name: 🇺🇸美国-13 HTTP
+  type: http
+  server: 172.64.69.89
+  port: 443
+  username: 'null'
+  password: 'null'
+  tls: true
+  skip-cert-verify: true
+- name: 🇺🇸美国-14 VLESS
+  type: vless
+  server: 104.26.13.31
+  port: 8080
+  udp: true
+  uuid: 3e06b1db-2efb-446e-ba2d-68850dfd2f9d
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: xx.jimobenpao.com
-- name: 🇸🇬新加坡-02 SS
+      Host: bdfba-cool-tree-b580.v8fz4kbv.workers.dev
+- name: 🇺🇸美国-15 VLESS
+  type: vless
+  server: 104.18.109.147
+  port: 2052
+  udp: true
+  uuid: c29d39bd-92a4-45db-bb61-56013998617c
+  network: ws
+  ws-opts:
+    path: /Telegram-XV2ry2?ed=2048
+    headers:
+      Host: www.speedtest.net.www.1google.com.bing.com.visa.com.tls.xv98.ip-ddns.com
+- name: 🇸🇬新加坡-01 SS
   type: ss
-  server: 91.124.168.9
+  server: 149.88.107.74
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: 🇸🇬新加坡-02 VMESS
+  type: vmess
+  server: 91.124.168.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
 - name: 🇸🇬新加坡-03 VLESS
   type: vless
-  server: 104.18.40.199
+  server: 38.127.216.82
   port: 443
   udp: true
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  uuid: 89900e62-0bb3-410e-991f-73001837294c
+  flow: xtls-rprx-vision
   tls: true
-  servername: xx.jimobenpao.com
+  servername: www.ubuntu.com
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇸🇬新加坡-04 SS
-  type: ss
-  server: 13.229.94.83
-  port: 8443
-  cipher: chacha20-ietf-poly1305
-  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  udp: true
+  reality-opts:
+    public-key: 1lHyOfeMQnJ6e6tq75lwxCeLH6TGvjWoMP4R8zlCcBI
+    short-id: 13f0524036c12fc7
+- port: 443
+  server: 185.250.38.135
+  skip-cert-verify: true
+  sni: 185.250.38.135
+  tls: true
+  type: http
+  name: 🇸🇬新加坡-04 HTTP
 - port: 8443
   server: 66.42.49.247
   skip-cert-verify: true
@@ -160,28 +202,44 @@ proxies:
   tls: true
   type: http
   name: 🇸🇬新加坡-05 HTTP
-- name: 🇭🇰香港-01 SS
-  type: ss
-  server: 38.207.142.92
-  port: 3443
-  cipher: chacha20-ietf-poly1305
-  password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
-  udp: true
-- auth: 0c89122e-8757-4e76-bae2-c3b47d581b53
-  name: 🇭🇰香港-02 HYSTERIA2
-  password: 0c89122e-8757-4e76-bae2-c3b47d581b53
-  port: 8443
-  server: 204.115.18.151
+- port: 443
+  server: 154.26.138.236
   skip-cert-verify: true
-  sni: hk01.static-s3.org
-  tls: false
-  type: hysteria2
-- name: 🇭🇰香港-03 VLESS
+  tls: true
+  type: http
+  name: 🇸🇬新加坡-06 HTTP
+- server: 154.26.138.246
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 🇸🇬新加坡-07 HTTP
+- port: 443
+  server: 154.26.138.249
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: 🇸🇬新加坡-08 HTTP
+- name: 🇭🇰香港-01 VLESS
   type: vless
-  server: 191.223.39.79
+  server: 181.215.18.22
   port: 443
   udp: true
-  uuid: a406f62a-d043-4660-8ea2-4501462e8032
+  uuid: b0f584cf-d5a1-41db-92a5-aa5b22b24bed
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: nN-dapb9wZH7U5qxQ4PyJUnftMJO1KQK6pUqA_1feHE
+    short-id: fac2b6838ebd77f9
+- name: 🇭🇰香港-02 VLESS
+  type: vless
+  server: 191.223.39.187
+  port: 443
+  udp: true
+  uuid: fe5388d5-f4b3-4e61-a9fc-d30dcde1eff6
   flow: xtls-rprx-vision
   tls: true
   servername: www.17173.com
@@ -189,60 +247,68 @@ proxies:
   reality-opts:
     public-key: pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM
     short-id: c6b71ca78e0b8edf
-- name: 🇭🇰香港-04 SOCKS5
-  type: socks5
-  server: 2.26.204.46
-  port: 31003
-  username: socks
-  password: pLBgZ2mOWDopvTI6CUWu5ZkI
+- name: 🇭🇰香港-03 SS
+  type: ss
+  server: 38.207.142.92
+  port: 3443
+  cipher: chacha20-ietf-poly1305
+  password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
+  udp: true
 - name: 🇯🇵日本-01 SS
-  type: ss
-  server: 8.216.9.154
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵日本-02 SS
-  type: ss
-  server: 8.211.174.60
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵日本-03 SS
-  type: ss
-  server: 8.209.221.90
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵日本-04 SS
   type: ss
   server: 8.216.9.42
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
+- name: 🇯🇵日本-02 SS
+  type: ss
+  server: 8.216.15.30
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵日本-03 SS
+  type: ss
+  server: 8.211.130.59
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵日本-04 SS
+  type: ss
+  server: 47.74.17.125
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
 - name: 🇯🇵日本-05 SS
   type: ss
-  server: 8.209.245.25
+  server: 8.216.14.94
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
 - name: 🇯🇵日本-06 SS
   type: ss
-  server: 8.216.9.217
+  server: 8.209.245.25
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: 🇯🇵日本-07 VLESS
+- name: 🇯🇵日本-07 SS
+  type: ss
+  server: 8.211.174.60
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵日本-08 VLESS
   type: vless
-  server: 172.81.96.29
+  server: 172.81.96.32
   port: 443
   udp: true
-  uuid: bea9bffa-cac4-495a-9e69-ac29a4271b45
+  uuid: c053afcc-58b1-42d2-98cd-9709a96fddb6
   flow: xtls-rprx-vision
   tls: true
   servername: www.17173.com
@@ -250,27 +316,19 @@ proxies:
   reality-opts:
     public-key: L2PXlm7SPJfrbtRYr_AFKBurqhnI3K8HCRa9udBgcxw
     short-id: 6fe1b8edbe2e29e7
-- name: 🇯🇵日本-08 SS
-  type: ss
-  server: 8.209.253.213
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇹🇼台湾-01 ANYTLS
-  type: anytls
-  server: a54ge.df6h451rh.xin
+- name: 🇹🇼台湾-01 VLESS
+  type: vless
+  server: 130.94.36.68
   port: 443
-  password: 0324fbc29561
   udp: true
-  skip-cert-verify: true
-- password: exaxgqkKkd0TAMrCxeonWg==
-  port: 443
-  server: tw4-cdn-route.couldflare-cdn.com
+  uuid: 1e95ba10-cae4-4ecc-b8c9-f170fb71e401
+  flow: xtls-rprx-vision
   tls: true
-  type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  name: 🇹🇼台湾-02 HTTP
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: G45q_rRSLtVkkIbM8Uvgrzd1P0-vctdMIXH_--H93hs
+    short-id: 5d8f27f6f68c50ed
 - name: 🇰🇷韩国-01 VLESS
   type: vless
   server: 152.69.226.63
@@ -280,102 +338,98 @@ proxies:
   network: ws
   ws-opts:
     path: /
-- name: 🇰🇷韩国-02 HYSTERIA2
-  type: hysteria2
-  server: 52.79.200.27
+- name: 🇰🇷韩国-02 VLESS
+  type: vless
+  server: 89.19.49.175
   port: 443
-  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
   udp: true
-  sni: www.bing.com
-  skip-cert-verify: true
+  uuid: 7e2f2c84-98dc-46a5-a641-83bd90625bd2
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: LXK0Tpr1hvjmn46-5LmXg3S_vcpmAZPmoi19jQK_7DE
+    short-id: f0b83ca39040cf62
 - name: 🇰🇷韩国-03 SOCKS5
   type: socks5
-  server: 121.169.46.116
-  port: 1090
-  username: VDJjbE0wUWxNMFE2Og==
-- name: 🇰🇷韩国-04 ANYTLS
-  type: anytls
-  server: 177.2.20.245
-  port: 36779
-  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
-  udp: true
-  sni: www.lamer.com
-  skip-cert-verify: true
+  server: 183.106.215.208
+  port: 1080
 - cipher: aes-256-gcm
   name: 🇬🇧英国-01 SS
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 176.126.194.27
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: 🇬🇧英国-02 SS
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 176.126.192.18
   type: ss
   udp: true
 - cipher: aes-256-gcm
-  name: 🇬🇧英国-03 SS
+  name: 🇬🇧英国-02 SS
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 176.126.194.45
+  server: 185.122.130.18
   type: ss
   udp: true
-- name: 🇬🇧英国-04 SS
-  type: ss
-  server: 158.173.134.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇬🇧英国-05 SS
+- name: 🇬🇧英国-03 SS
   type: ss
   server: 198.244.201.129
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇩🇪德国-01 SS
+- name: 🇬🇧英国-04 SS
   type: ss
-  server: 82.153.62.18
+  server: 198.244.202.215
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- cipher: 2022-blake3-chacha20-poly1305
-  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
-  port: 443
-  server: 18.170.86.246
+- name: 🇬🇧英国-05 VLESS
+  type: vless
+  server: 57.129.131.200
+  port: 4443
+  udp: true
+  uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+- name: 🇩🇪德国-01 SS
   type: ss
-  name: 🇩🇪德国-02 SS
+  server: 64.204.147.81
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇩🇪德国-02 SS
+  type: ss
+  server: 64.204.147.135
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: 🇩🇪德国-03 SS
   type: ss
-  server: 34.242.86.74
+  server: 52.215.204.80
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
-  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
+  password: QZ3CXqhkg4R9gPFkT/NRXEJOBR3UgF9y/o0ZYZH3ul0=
   udp: true
-- type: ss
-  server: 54.216.84.136
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: OeYFs97sLm/7o2pXjgtbqzZHa/uldhoKEdD4lnkwg9k=
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.153.62.145
+  type: ss
   udp: true
   name: 🇩🇪德国-04 SS
 - name: 🇩🇪德国-05 SS
   type: ss
-  server: 82.153.62.54
+  server: 82.153.62.99
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: 🇳🇱荷兰-01 SS
   type: ss
-  server: 108.181.122.170
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: CJmTCCx7Ltud
+  server: 217.217.212.54
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: 🇳🇱荷兰-02 SS
   type: ss
@@ -386,14 +440,14 @@ proxies:
   udp: true
 - name: 🇳🇱荷兰-03 SS
   type: ss
-  server: 89.222.112.197
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  server: 82.38.31.162
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
 - name: 🇳🇱荷兰-04 SS
   type: ss
-  server: 193.29.139.198
+  server: 82.38.31.181
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -407,7 +461,7 @@ proxies:
   udp: true
 - name: 🇫🇷法国-01 SS
   type: ss
-  server: 178.92.58.36
+  server: 167.17.64.22
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -428,42 +482,42 @@ proxies:
   udp: true
 - name: 🇫🇷法国-04 SS
   type: ss
-  server: 167.17.64.22
+  server: 167.17.64.27
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: 🇫🇷法国-05 SS
   type: ss
-  server: 167.17.64.87
+  server: 38.109.228.210
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: 🇨🇦加拿大-01 SS
   type: ss
-  server: 178.93.212.18
+  server: 178.93.212.153
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: 🇨🇦加拿大-02 SS
   type: ss
-  server: 178.93.212.153
+  server: 178.93.212.72
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: 🇨🇦加拿大-03 SS
   type: ss
-  server: 178.93.212.63
+  server: 178.93.212.27
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: 🇨🇦加拿大-04 SS
   type: ss
-  server: 178.93.212.198
+  server: 178.93.212.36
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -475,20 +529,22 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇮🇩印度尼西亚-01 VLESS
-  type: vless
-  server: 188.164.248.18
-  port: 443
+- name: 🇦🇺澳大利亚-01 SS
+  type: ss
+  server: 158.173.18.209
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
+- name: 🇦🇺澳大利亚-02 HYSTERIA2
+  type: hysteria2
+  server: 159.13.55.48
+  port: 20000
+  password: b42d90fa667942aebc734d60
+  udp: true
+  sni: hy2-au2.whuiy.xyz
+  obfs: salamander
+  obfs-password: b42d90fa667942aebc734d60
 proxy-groups:
 - name: 节点选择
   type: select
@@ -505,50 +561,50 @@ proxy-groups:
   - 🇳🇱荷兰
   - 🇫🇷法国
   - 🇨🇦加拿大
-  - 🇮🇩印度尼西亚
+  - 🇦🇺澳大利亚
   - 🇺🇸美国-01 SS
   - 🇺🇸美国-02 SS
   - 🇺🇸美国-03 SS
-  - 🇺🇸美国-04 SS
-  - 🇺🇸美国-05 SS
+  - 🇺🇸美国-04 VMESS
+  - 🇺🇸美国-05 VMESS
   - 🇺🇸美国-06 SS
-  - 🇺🇸美国-07 SS
-  - 🇺🇸美国-08 SS
-  - 🇺🇸美国-09 SS
+  - 🇺🇸美国-07 VMESS
+  - 🇺🇸美国-08 VLESS
+  - 🇺🇸美国-09 VLESS
   - 🇺🇸美国-10 SS
-  - 🇺🇸美国-11 SS
-  - 🇺🇸美国-12 SS
-  - 🇺🇸美国-13 SS
-  - 🇺🇸美国-14 SS
-  - 🇺🇸美国-15 SS
-  - 🇸🇬新加坡-01 VLESS
-  - 🇸🇬新加坡-02 SS
+  - 🇺🇸美国-11 VMESS
+  - 🇺🇸美国-12 VLESS
+  - 🇺🇸美国-13 HTTP
+  - 🇺🇸美国-14 VLESS
+  - 🇺🇸美国-15 VLESS
+  - 🇸🇬新加坡-01 SS
+  - 🇸🇬新加坡-02 VMESS
   - 🇸🇬新加坡-03 VLESS
-  - 🇸🇬新加坡-04 SS
+  - 🇸🇬新加坡-04 HTTP
   - 🇸🇬新加坡-05 HTTP
-  - 🇭🇰香港-01 SS
-  - 🇭🇰香港-02 HYSTERIA2
-  - 🇭🇰香港-03 VLESS
-  - 🇭🇰香港-04 SOCKS5
+  - 🇸🇬新加坡-06 HTTP
+  - 🇸🇬新加坡-07 HTTP
+  - 🇸🇬新加坡-08 HTTP
+  - 🇭🇰香港-01 VLESS
+  - 🇭🇰香港-02 VLESS
+  - 🇭🇰香港-03 SS
   - 🇯🇵日本-01 SS
   - 🇯🇵日本-02 SS
   - 🇯🇵日本-03 SS
   - 🇯🇵日本-04 SS
   - 🇯🇵日本-05 SS
   - 🇯🇵日本-06 SS
-  - 🇯🇵日本-07 VLESS
-  - 🇯🇵日本-08 SS
-  - 🇹🇼台湾-01 ANYTLS
-  - 🇹🇼台湾-02 HTTP
+  - 🇯🇵日本-07 SS
+  - 🇯🇵日本-08 VLESS
+  - 🇹🇼台湾-01 VLESS
   - 🇰🇷韩国-01 VLESS
-  - 🇰🇷韩国-02 HYSTERIA2
+  - 🇰🇷韩国-02 VLESS
   - 🇰🇷韩国-03 SOCKS5
-  - 🇰🇷韩国-04 ANYTLS
   - 🇬🇧英国-01 SS
   - 🇬🇧英国-02 SS
   - 🇬🇧英国-03 SS
   - 🇬🇧英国-04 SS
-  - 🇬🇧英国-05 SS
+  - 🇬🇧英国-05 VLESS
   - 🇩🇪德国-01 SS
   - 🇩🇪德国-02 SS
   - 🇩🇪德国-03 SS
@@ -569,7 +625,8 @@ proxy-groups:
   - 🇨🇦加拿大-03 SS
   - 🇨🇦加拿大-04 SS
   - 🇨🇦加拿大-05 SS
-  - 🇮🇩印度尼西亚-01 VLESS
+  - 🇦🇺澳大利亚-01 SS
+  - 🇦🇺澳大利亚-02 HYSTERIA2
 - name: 自动选择
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -579,46 +636,46 @@ proxy-groups:
   - 🇺🇸美国-01 SS
   - 🇺🇸美国-02 SS
   - 🇺🇸美国-03 SS
-  - 🇺🇸美国-04 SS
-  - 🇺🇸美国-05 SS
+  - 🇺🇸美国-04 VMESS
+  - 🇺🇸美国-05 VMESS
   - 🇺🇸美国-06 SS
-  - 🇺🇸美国-07 SS
-  - 🇺🇸美国-08 SS
-  - 🇺🇸美国-09 SS
+  - 🇺🇸美国-07 VMESS
+  - 🇺🇸美国-08 VLESS
+  - 🇺🇸美国-09 VLESS
   - 🇺🇸美国-10 SS
-  - 🇺🇸美国-11 SS
-  - 🇺🇸美国-12 SS
-  - 🇺🇸美国-13 SS
-  - 🇺🇸美国-14 SS
-  - 🇺🇸美国-15 SS
-  - 🇸🇬新加坡-01 VLESS
-  - 🇸🇬新加坡-02 SS
+  - 🇺🇸美国-11 VMESS
+  - 🇺🇸美国-12 VLESS
+  - 🇺🇸美国-13 HTTP
+  - 🇺🇸美国-14 VLESS
+  - 🇺🇸美国-15 VLESS
+  - 🇸🇬新加坡-01 SS
+  - 🇸🇬新加坡-02 VMESS
   - 🇸🇬新加坡-03 VLESS
-  - 🇸🇬新加坡-04 SS
+  - 🇸🇬新加坡-04 HTTP
   - 🇸🇬新加坡-05 HTTP
-  - 🇭🇰香港-01 SS
-  - 🇭🇰香港-02 HYSTERIA2
-  - 🇭🇰香港-03 VLESS
-  - 🇭🇰香港-04 SOCKS5
+  - 🇸🇬新加坡-06 HTTP
+  - 🇸🇬新加坡-07 HTTP
+  - 🇸🇬新加坡-08 HTTP
+  - 🇭🇰香港-01 VLESS
+  - 🇭🇰香港-02 VLESS
+  - 🇭🇰香港-03 SS
   - 🇯🇵日本-01 SS
   - 🇯🇵日本-02 SS
   - 🇯🇵日本-03 SS
   - 🇯🇵日本-04 SS
   - 🇯🇵日本-05 SS
   - 🇯🇵日本-06 SS
-  - 🇯🇵日本-07 VLESS
-  - 🇯🇵日本-08 SS
-  - 🇹🇼台湾-01 ANYTLS
-  - 🇹🇼台湾-02 HTTP
+  - 🇯🇵日本-07 SS
+  - 🇯🇵日本-08 VLESS
+  - 🇹🇼台湾-01 VLESS
   - 🇰🇷韩国-01 VLESS
-  - 🇰🇷韩国-02 HYSTERIA2
+  - 🇰🇷韩国-02 VLESS
   - 🇰🇷韩国-03 SOCKS5
-  - 🇰🇷韩国-04 ANYTLS
   - 🇬🇧英国-01 SS
   - 🇬🇧英国-02 SS
   - 🇬🇧英国-03 SS
   - 🇬🇧英国-04 SS
-  - 🇬🇧英国-05 SS
+  - 🇬🇧英国-05 VLESS
   - 🇩🇪德国-01 SS
   - 🇩🇪德国-02 SS
   - 🇩🇪德国-03 SS
@@ -639,7 +696,8 @@ proxy-groups:
   - 🇨🇦加拿大-03 SS
   - 🇨🇦加拿大-04 SS
   - 🇨🇦加拿大-05 SS
-  - 🇮🇩印度尼西亚-01 VLESS
+  - 🇦🇺澳大利亚-01 SS
+  - 🇦🇺澳大利亚-02 HYSTERIA2
 - name: 🇺🇸美国
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -649,39 +707,41 @@ proxy-groups:
   - 🇺🇸美国-01 SS
   - 🇺🇸美国-02 SS
   - 🇺🇸美国-03 SS
-  - 🇺🇸美国-04 SS
-  - 🇺🇸美国-05 SS
+  - 🇺🇸美国-04 VMESS
+  - 🇺🇸美国-05 VMESS
   - 🇺🇸美国-06 SS
-  - 🇺🇸美国-07 SS
-  - 🇺🇸美国-08 SS
-  - 🇺🇸美国-09 SS
+  - 🇺🇸美国-07 VMESS
+  - 🇺🇸美国-08 VLESS
+  - 🇺🇸美国-09 VLESS
   - 🇺🇸美国-10 SS
-  - 🇺🇸美国-11 SS
-  - 🇺🇸美国-12 SS
-  - 🇺🇸美国-13 SS
-  - 🇺🇸美国-14 SS
-  - 🇺🇸美国-15 SS
+  - 🇺🇸美国-11 VMESS
+  - 🇺🇸美国-12 VLESS
+  - 🇺🇸美国-13 HTTP
+  - 🇺🇸美国-14 VLESS
+  - 🇺🇸美国-15 VLESS
 - name: 🇸🇬新加坡
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇸🇬新加坡-01 VLESS
-  - 🇸🇬新加坡-02 SS
+  - 🇸🇬新加坡-01 SS
+  - 🇸🇬新加坡-02 VMESS
   - 🇸🇬新加坡-03 VLESS
-  - 🇸🇬新加坡-04 SS
+  - 🇸🇬新加坡-04 HTTP
   - 🇸🇬新加坡-05 HTTP
+  - 🇸🇬新加坡-06 HTTP
+  - 🇸🇬新加坡-07 HTTP
+  - 🇸🇬新加坡-08 HTTP
 - name: 🇭🇰香港
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇭🇰香港-01 SS
-  - 🇭🇰香港-02 HYSTERIA2
-  - 🇭🇰香港-03 VLESS
-  - 🇭🇰香港-04 SOCKS5
+  - 🇭🇰香港-01 VLESS
+  - 🇭🇰香港-02 VLESS
+  - 🇭🇰香港-03 SS
 - name: 🇯🇵日本
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -694,16 +754,15 @@ proxy-groups:
   - 🇯🇵日本-04 SS
   - 🇯🇵日本-05 SS
   - 🇯🇵日本-06 SS
-  - 🇯🇵日本-07 VLESS
-  - 🇯🇵日本-08 SS
+  - 🇯🇵日本-07 SS
+  - 🇯🇵日本-08 VLESS
 - name: 🇹🇼台湾
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇹🇼台湾-01 ANYTLS
-  - 🇹🇼台湾-02 HTTP
+  - 🇹🇼台湾-01 VLESS
 - name: 🇰🇷韩国
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -711,9 +770,8 @@ proxy-groups:
   tolerance: 50
   proxies:
   - 🇰🇷韩国-01 VLESS
-  - 🇰🇷韩国-02 HYSTERIA2
+  - 🇰🇷韩国-02 VLESS
   - 🇰🇷韩国-03 SOCKS5
-  - 🇰🇷韩国-04 ANYTLS
 - name: 🇬🇧英国
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -724,7 +782,7 @@ proxy-groups:
   - 🇬🇧英国-02 SS
   - 🇬🇧英国-03 SS
   - 🇬🇧英国-04 SS
-  - 🇬🇧英国-05 SS
+  - 🇬🇧英国-05 VLESS
 - name: 🇩🇪德国
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -769,13 +827,14 @@ proxy-groups:
   - 🇨🇦加拿大-03 SS
   - 🇨🇦加拿大-04 SS
   - 🇨🇦加拿大-05 SS
-- name: 🇮🇩印度尼西亚
+- name: 🇦🇺澳大利亚
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇮🇩印度尼西亚-01 VLESS
+  - 🇦🇺澳大利亚-01 SS
+  - 🇦🇺澳大利亚-02 HYSTERIA2
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
 - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
