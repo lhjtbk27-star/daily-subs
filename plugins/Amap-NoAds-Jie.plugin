@@ -1,5 +1,5 @@
 #!name=高德地图去广告·杰版
-#!desc=只拦真广告：开屏、打车横幅/弹窗、搜索广告、附近运营活动；「我的」页删IP个性化/推广横幅/达人任务/营销卡（配置营销开关+卡片双删，入口不做编号过滤，优惠券与钱包保留）。恢复首页资讯、完整工具栏、地点详情、消息与搜索推荐。V6（2026-12-26），参考可莉版接口精简重写。
+#!desc=只拦真广告：开屏、打车横幅/弹窗、搜索广告、附近运营活动；「我的」页删IP个性化/推广横幅/达人任务/营销卡（配置营销开关+卡片双删，入口不做编号过滤，优惠券与钱包保留）。恢复首页资讯、完整工具栏、地点详情、消息与搜索推荐。V7（2026-12-26），参考可莉版接口精简重写。
 #!openUrl=https://apps.apple.com/app/id461703208
 #!author=momo
 #!tag=去广告
@@ -22,7 +22,7 @@ response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/frogserver\/aocs\/u
 # 按内容认卡不按名字：入口卡含「订单+收藏」，待使用卡含「待使用」——写死卡名/特征都曾误删新版入口卡。
 # 入口排里单独删「借钱」一项（金融营销，杰 2026-12-26 定），订单/收藏/待评价/钱包卡券保留。
 # 入口列表不做编号过滤（可莉版过滤编号导致入口全空），tipData 与 wallet 保留。
-response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaasv3\?/i then response.json.jq("if (try (.data.cardList | type) catch null) == \"array\" then .data.cardList |= (map(select(((.dataKey | type) == \"string\" and (.dataKey | test(\"Footprint\"; \"i\"))) or ((tostring | contains(\"订单\")) and (tostring | contains(\"收藏\"))) or (tostring | contains(\"待使用\")))) | walk(if type == \"array\" then map(select((type == \"object\" and ([.[] | select(. == \"借钱\")] | length > 0)) | not)) else . end)) else . end")
+response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaasv3\?/i then response.json.jq("if (try (.data.cardList | type) catch null) == \"array\" then .data.cardList |= (map(select(((.dataKey | type) == \"string\" and (.dataKey | test(\"Footprint\"; \"i\"))) or ((tostring | contains(\"订单\")) and (tostring | contains(\"收藏\"))) or (tostring | contains(\"待使用\")))) | walk(if type == \"array\" then map(select((type == \"object\" and (tostring | contains(\"借钱\")) and ((tostring | contains(\"订单\")) | not)) | not)) elif type == \"object\" then with_entries(select((.value | type) != \"object\" or (((.value | tostring | contains(\"借钱\")) and ((.value | tostring | contains(\"订单\")) | not)) | not))) else . end)) else . end")
 
 # 搜索 - 工具栏红点角标文字清空（不删工具本身）
 response if ${url} ~= /^https:\/\/info\.amap\.com\/ws\/c3frontend\/af-search\/search\?/i then response.json.jq("if (try (.data.modules.quickLink.data.list | type) catch null) == \"array\" then .data.modules.quickLink.data.list |= map(if type == \"object\" and (.badge | type) == \"object\" and (.badge | has(\"text\")) then .badge.text = \"\" else . end) else . end")
