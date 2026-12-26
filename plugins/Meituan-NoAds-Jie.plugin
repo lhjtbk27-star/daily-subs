@@ -1,42 +1,105 @@
-# ================================================================
-# Meituan.lpx —— 美团去广告（Loon 插件）
-# 来源：aoomee/Loon-Adblock（plugins/Meituan.lpx，上游更新 2026-12-07；并入本仓库 2026-12-08）
-# 脚本已 vendoring 到本仓库 script/Meituan.loon.js（aoomee/Loon-Adblock scripts/Meituan.loon.js（commit fa60c721），源头 ZenmoFeiShi/Qx MT.js）
-# 注意：需开启 MITM 并信任证书才生效。
-# ================================================================
+#!name = 美团去广告·杰版
+#!desc = 净化开屏、底栏视频与小团、搜索热词、购物车推荐、我的页营销与单车福利广告；完全放行酒旅并保留外卖/单车/MSC Shark 降载提速。
+#!author = nono, TomCatXue
+#!homepage = https://github.com/TomCatXue/MyCookieCenter
+#!icon = https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/refs/heads/main/icons/meituan.png
+#!source = 49ae78142a1c7dcfb37bd0e18b6094e2c7dee2e605b7aaeb0ee2314cfbbf4544, 7757150d3f2ab872cca4693d42e38b691e738a398a474ec30bbf171b641dae48
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(998)
+#!type = normal
+#!version = 1.2.0
+#!date = 2026-12-20 14:25
+#!tag = 去广告, 美团
 
-#!name=美团去广告·杰版
-#!desc=清理美团开屏、搜索热词、购物车与我的页推荐，隐藏视频与小团 AI 标签。
-#!author=ZenmoFeiShi, aoomee
-#!homepage=https://github.com/aoomee/Loon-Adblock
-#!icon=https://raw.githubusercontent.com/ishowshu/loon/main/icon/meituan.png
-#!tag=去广告
-#!date=2026-12-07
-#!loon_version=3.2.1
+# 基于 nono（Xiang-0925/Loon-Plugins）精简稳定版优化，并结合 12.71.402 多轮 HAR 抓包升级：
+# 1. 全部拦截策略改为 REJECT-NO-DROP，防止高频命中降级为 REJECT-DROP 静默丢包。
+# 2. 前置精确 DOMAIN,mquic-mt.meituan.com，并仅针对 PROTOCOL,QUIC 拦截 w-quic / s3plus-quic，不误伤同域名 HTTPS CDN；屏蔽 mads.meituan.com。
+# 4. v1.2.0 架构精简：
+#    - 完全放行酒店旅行：移除 CleanTravelExtras 开关、全部 13 条 apihotel.meituan.com 规则、[Script] 段（meituan.js）及 MitM 中的 apihotel.meituan.com，变为纯原生 [Rule]+[Rewrite] 零 JS 插件。
+#    - 开关页精简：仅保留 CleanBikeAds 与 DisableSharkConfig 两个实测有效开关（DisableSharkConfig 已实测将 wmapi-mt.meituan.com 由 100% 走 Shark 降至 18/28 直连 HTTPS）。
+#    - 保留 Shark 拦截说明：抓包显示 apimobile/feedguess/mop/mt-personalcenter/assistify 100% 复用同一套 Shark 域名/IP；若放开 Shark，这些非酒旅页面的 MitM 去广告将全部失效。
+# 5. 安全边界：不拦截 api-phx.meituan.com/gis/api/v1/ad/*（实为城市区划映射）、不拦截 d.meituan.net（WAL 持久队列）、不拦截 h.meituan.com 单车开锁 Shark Push；保留单车特惠购卡/调研有礼与卡券页「福利领卡」。
+
+[Argument]
+CleanBikeAds = switch,true,tag=[单车] 清理福利与下方广告,desc=清空骑车页回归用户福利卡、卖卡横幅与下方广平/引流广告，保留扫车找车与特惠购卡/调研有礼/福利领卡
+DisableSharkConfig = switch,true,tag=[加速] 关闭部分 Shark 通道,desc=改写外卖/单车/MSC 服务端 shark_switch/enableShark/mmpRequestShark/disAbleXXShark（不动单车开锁推送）；实测已将 wmapi-mt.meituan.com 降至 18/28 直连 HTTPS
 
 [Rule]
-
-
-
+# 注：apimobile/feedguess/mop/mt-personalcenter/assistify 仍 100% 复用下列 Shark 域名/IP，放开会导致非酒旅去广告失效
+DOMAIN,shark-mt.meituan.com,REJECT-NO-DROP
+DOMAIN,shark-default.meituan.com,REJECT-NO-DROP
+DOMAIN,shark-dp.meituan.com,REJECT-NO-DROP
+DOMAIN,shark-ps.meituan.com,REJECT-NO-DROP
+DOMAIN,shark-wm.sankuai.com,REJECT-NO-DROP
+DOMAIN,shark.dianping.com,REJECT-NO-DROP
+DOMAIN,mquic-mt.meituan.com,REJECT-NO-DROP
+DOMAIN,mads.meituan.com,REJECT-NO-DROP
+DOMAIN,httpdnsmultiapi.meituan.com,REJECT-NO-DROP
+DOMAIN,httpdnsmultiapivip.meituan.com,REJECT-NO-DROP
+DOMAIN,httpdns.meituan.com,REJECT-NO-DROP
+DOMAIN,httpdnsvip.meituan.com,REJECT-NO-DROP
+DOMAIN,dnspod.meituan.httpdns.qcloud.com,REJECT-NO-DROP
+DOMAIN,dnspod.meituan.httpdns.start.qcloud.com,REJECT-NO-DROP
+# Loon 3.5.3 (1008)+ 可将下面一行替换为 DOMAIN-WILDCARD,mquic-*.meituan.com,REJECT-NO-DROP
+DOMAIN-KEYWORD,mquic-,REJECT-NO-DROP
+AND,((DOMAIN,w-quic.meituan.net),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,s3plus-quic.meituan.net),(PROTOCOL,QUIC)),REJECT-NO-DROP
+IP-CIDR,202.90.108.13/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,202.90.110.46/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,202.90.108.69/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,202.90.110.45/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,202.90.108.68/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,202.90.110.48/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,202.90.108.67/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,202.90.110.36/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,202.90.108.54/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,202.90.108.55/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,203.76.217.51/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,203.76.217.53/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,203.76.217.241/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,203.76.217.243/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,103.202.146.30/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,103.202.146.49/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,101.50.8.64/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,103.63.160.64/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,103.63.160.69/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,103.37.155.77/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,103.37.155.60/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,111.230.0.200/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,139.9.47.231/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,121.37.4.167/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,119.29.126.219/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,106.55.217.56/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,103.37.152.224/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,119.29.48.215/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,42.193.128.160/32,REJECT-NO-DROP,no-resolve
+IP-CIDR6,2405:1480:3000:303b::303b/128,REJECT-NO-DROP,no-resolve
+IP-CIDR6,2405:1480:1000:3::1e/128,REJECT-NO-DROP,no-resolve
+IP-CIDR6,2405:1480:1000:4::15/128,REJECT-NO-DROP,no-resolve
+IP-CIDR6,2402:4e00:40:40::2:373/128,REJECT-NO-DROP,no-resolve
 
 [Rewrite]
-^http:\/\/103\.37\.155\.60\/fetch reject
+# 前置秒回（不发往上游，自动返回 application/json 与 Content-Length）
+response if ${url} ~= /^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(?:gwc_feed1_2265|personalcenter_2154)(?:\?|$)/i then response.body.mock("json", `{"code":0,"data":[],"bottom":true,"serverInfo":{},"ext":{"forbidByExp":true}}`, 200)
+response if ${url} ~= /^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture/i then response.body.mock("json", `{"status":1,"resourcesMap":{"startupPicArea":[]},"resource":{"startupPicArea":[]},"data":{"resourcesMap":{"startupPicArea":[]},"resource":{"startupPicArea":[]},"moduleExtMap":{"startupPicArea":{"dayShowTime":"1","imgShowInterval":"7200"},"globalFlag":{},"resourceTracking":{}}}}`, 200)
+response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword/i then response.body.mock("json", `{"searchIntroduceResponse":{"defaultWordRes":{"defaultWordItems":[],"interval":4000.0,"firstInterval":2000.0},"HotWordInfos":[],"globalId":""}}`, 200)
+# 单车页：清空回归用户福利卡、卖卡横幅与下方广平/引流广告，保留扫车找车与禁停区公告
+response if ${CleanBikeAds} == true && ${url} ~= /^https:\/\/bike\.meituan\.com\/api\/v3\/recommend\/home\/v3(?:\?|$)/i then response.body.mock("json", `{"code":0,"message":null,"resultCode":0,"data":{"marketingSale":null,"adsHomeBannerS":[],"adsHomeBannerAd":[],"adsHomeBannerPremium":[],"adsHomeBannerDaily":[]}}`, 200)
+response if ${CleanBikeAds} == true && ${url} ~= /^https:\/\/bike\.meituan\.com\/api\/ads-hermes\/dataflow\/ack(?:\?|$)/i then response.body.mock("json", `{"code":0,"message":"success","data":{}}`, 200)
 
-[Script]
-# 首页标签：去掉 video、xiaotuan
-http-response ^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab script-path=https://raw.githubusercontent.com/lhjtbk27-star/daily-subs/main/plugins/Meituan-Jie.js,requires-body=true,tag=美团首页标签
-# 信息流：清空 gwc_feed1_2265、personalcenter_2154 两个场景
-http-response ^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(gwc_feed1_2265|personalcenter_2154)(\?|$) script-path=https://raw.githubusercontent.com/lhjtbk27-star/daily-subs/main/plugins/Meituan-Jie.js,requires-body=true,tag=美团信息流
-# 我的页：去掉 mine_cross_recommend
-http-response ^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/display script-path=https://raw.githubusercontent.com/lhjtbk27-star/daily-subs/main/plugins/Meituan-Jie.js,requires-body=true,tag=美团我的页面
-# 搜索默认词与热词
-http-response ^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword script-path=https://raw.githubusercontent.com/lhjtbk27-star/daily-subs/main/plugins/Meituan-Jie.js,requires-body=true,tag=美团搜索热词
-# 热搜推荐与 AI 气泡
-http-response ^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\/ script-path=https://raw.githubusercontent.com/lhjtbk27-star/daily-subs/main/plugins/Meituan-Jie.js,requires-body=true,tag=美团热搜推荐
-# AI 助手角标配置
-http-response ^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig script-path=https://raw.githubusercontent.com/lhjtbk27-star/daily-subs/main/plugins/Meituan-Jie.js,requires-body=true,tag=美团AI角标
-# 购物车入口顶部横幅
-# 开屏图
-http-response ^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture script-path=https://raw.githubusercontent.com/lhjtbk27-star/daily-subs/main/plugins/Meituan-Jie.js,requires-body=true,tag=美团开屏广告
+# 业务接口按需裁剪（全部补全 response.status == 200 守卫；已完全放行 apihotel.meituan.com 酒店旅行）
+response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/aggroup\/homepage\/(?:display|moduleRefreshV3)/i && ${response.status} == 200 then response.json.jq(`if (.data.modules?|type)=="array" then .data.modules |= map(select((type!="object") or ((.name as $n | ["indexSimplifiedPromotion","MTSkinChange"] | index($n)) == null))) else . end`)
+response if ${url} ~= /^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig/i && ${response.status} == 200 then response.json.jq(`if (.data?|type)=="string" then (.data as $orig | .data = (try ($orig | fromjson | if (.skills|type)=="object" then .skills={} else . end | tojson) catch $orig)) else . end`)
+response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab/i && ${response.status} == 200 then response.json.jq(`if (.data.resource.tabArea?|type)=="array" and ([.data.resource.tabArea[] | select(type=="object") | .tabName] | (index("homepage")!=null and index("mine")!=null)) then .data.resource.tabArea |= map(select((type!="object") or ((.tabName as $n | ["video","xiaotuan"] | index($n)) == null))) else . end`)
+response if ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/display/i && ${response.status} == 200 then response.json.jq(`if (.children?|type)=="array" then .children |= map(select((type!="object") or ((.name as $n | ["mine_walletV3","mine_wallet","mine_serviceV3","mine_service","mine_cross_recommend"] | index($n)) == null))) else . end`)
+response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\//i && ${response.status} == 200 then response.json.jq(`if (.data?|type)=="object" then .data |= ((if (.segmentsV2|type)=="array" then .segmentsV2 |= map(if (type=="object") and (.hotwordSegments|type)=="array" then (.hotwordSegments |= map(select((type!="object") or ((.pageName as $n | ["EntranceHotwordsV2Hotwords","EntranceHotwordsV2ContentCard"] | index($n)) == null)))) | select(.hotwordSegments|length>0) else . end) else . end) | (if (.aiSearchBubble|type)=="object" and (.aiSearchBubble.bubbleTexts|type)=="array" then .aiSearchBubble.bubbleTexts=[] else . end)) else . end`)
+
+# 降载提速：改写服务端 Shark 开关（不动 h.meituan.com 的单车开锁 Shark Push）
+response if ${DisableSharkConfig} == true && ${url} ~= /^https:\/\/portal-portm\.meituan\.com\/horn_ios\/mergeRequest/i && ${response.status} == 200 then response.json.jq(`if (.waimai_channel.data.customer.shark_config?|type)=="object" then .waimai_channel.data.customer.shark_config.shark_switch=0 else . end`)
+response if ${DisableSharkConfig} == true && ${url} ~= /^https:\/\/wmapi-mt\.meituan\.com\/mtapi\/v6\/appconfig\/update/i && ${response.status} == 200 then response.json.jq(`if (.data.shark_config?|type)=="object" then .data.shark_config.shark_switch=0 else . end`)
+response if ${DisableSharkConfig} == true && ${url} ~= /^https:\/\/portal-portm\.meituan\.com\/horn\?(?:.*&)?from=bike_mp_config(?:&|$)/i && ${response.status} == 200 then response.json.jq(`if (.customer?|type)=="object" and (.customer.mmpRequestShark?|type)=="boolean" then .customer.mmpRequestShark=false else . end`)
+response if ${DisableSharkConfig} == true && ${url} ~= /^https:\/\/portal-portm\.meituan\.com\/horn\/v1\/modules\/mall_wxapp_init_config/i && ${response.status} == 200 then response.json.jq(`if (.disAbleXXShark?|type)=="number" then .disAbleXXShark=1 else . end`)
+response if ${DisableSharkConfig} == true && ${url} ~= /^https:\/\/dd\.meituan\.com\/config\/msc\/checkList/i && ${response.status} == 200 then response.json.jq(`if (.mscApps?|type)=="array" then .mscApps |= map(if (try (.basicInfo.extraConfig.targetPathPrefetch|type) catch null)=="object" then .basicInfo.extraConfig.targetPathPrefetch |= map_values(if (type=="object") and (.enableShark?|type)=="boolean" then .enableShark=false else . end) else . end) else . end`)
 
 [MitM]
+hostname = apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, bike.meituan.com, portal-portm.meituan.com, wmapi-mt.meituan.com, dd.meituan.com
