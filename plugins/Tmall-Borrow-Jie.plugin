@@ -1,0 +1,8 @@
+#!name=天猫只删借钱·杰版
+#!desc=只移除我的页借钱卡,保留红包/优惠券/快递
+#!author=momo
+#!tag=去广告
+[Script]
+http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.tmall\.infinity\.gateway\.execute\/ script-path=https://raw.githubusercontent.com/lhjtbk27-star/daily-subs/main/plugins/Tmall-Borrow-Jie.js, requires-body=true, timeout=10, tag=天猫只删借钱
+[Mitm]
+hostname = acs.m.taobao.com, guide-acs.m.taobao.com, trade-acs.m.taobao.com
