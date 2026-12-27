@@ -4,244 +4,270 @@ mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🇺🇸美国-实测01
-  type: vless
-  server: 140.174.60.5
-  port: 443
-  uuid: 1fc77a9a-def5-4dd1-8700-d588f630190a
-  udp: true
-  network: tcp
-  tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: yDDYTYtkbUzQX8ednwVfTzTr82b4ZyAumHxXO9rHRRI
-    short-id: 203a26ad1f416a64
-- name: 🇺🇸美国-实测02
-  type: vless
-  server: 216.106.176.112
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  network: tcp
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: 🇺🇸美国-实测03
-  type: vless
-  server: 108.181.14.35
-  port: 443
-  uuid: 0c537c79-8bf2-450b-a713-6cbe938df91c
-  udp: true
-  network: tcp
-  tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: grv-cXqC1lkiff7RHIdylDZXBFowubLzG7i9CndZjgg
-    short-id: f31e089fd01a4285
-- name: 🇭🇰香港-实测01
-  type: vless
-  server: 191.223.39.79
-  port: 443
-  udp: true
-  uuid: a406f62a-d043-4660-8ea2-4501462e8032
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.17173.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM
-    short-id: c6b71ca78e0b8edf
-- name: 🇭🇰香港-实测02
-  type: anytls
-  server: 177.2.20.245
-  port: 35754
-  password: f3153267-c42e-44fc-ae94-b625701af006
-  udp: true
-  sni: www.lamer.com
-  skip-cert-verify: true
-- name: 🇸🇬新加坡-实测01
-  type: ss
-  server: 13.229.94.83
-  port: 8443
-  cipher: chacha20-ietf-poly1305
-  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  udp: true
-- name: 🇸🇬新加坡-实测02
-  type: ss
-  server: 91.124.168.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇸🇬新加坡-实测03
-  type: vless
-  server: 91.124.168.7
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  servername: cloudflare.com
-  client-fingerprint: random
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: 🇯🇵日本-实测01
-  type: vless
-  server: 172.81.96.29
-  port: 443
-  udp: true
-  uuid: bea9bffa-cac4-495a-9e69-ac29a4271b45
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.17173.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: L2PXlm7SPJfrbtRYr_AFKBurqhnI3K8HCRa9udBgcxw
-    short-id: 6fe1b8edbe2e29e7
-- client-fingerprint: chrome
-  name: 🇹🇼台湾-实测01
-  password: 0324fbc29561
-  port: 443
-  server: a54ge.df6h451rh.xin
-  skip-cert-verify: true
-  sni: docs.microsoft.com
-  type: anytls
-  udp: true
-- name: 🇰🇷韩国-实测01
-  type: anytls
-  server: 177.2.20.245
-  port: 36779
-  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
-  udp: true
-  sni: www.lamer.com
-  skip-cert-verify: true
-- auth: 0c89122e-8757-4e76-bae2-c3b47d581b53
-  name: 🌐未核实-实测01
-  password: 0c89122e-8757-4e76-bae2-c3b47d581b53
-  port: 8443
-  server: 204.115.18.151
-  skip-cert-verify: true
-  sni: hk01.static-s3.org
-  tls: false
-  type: hysteria2
+- name: 🌐未核实-实测01
+  type: socks5
+  server: 8.210.157.145
+  port: 6666
+  username: '6666'
+  password: '6666'
 - name: 🌐未核实-实测02
-  type: vless
-  server: 172.105.197.24
+  server: 43.200.1.210
   port: 443
-  uuid: 81f4e114-5a60-41b5-9038-8d742380c84f
+  type: trojan
+  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
+  sni: 43.200.1.210
+  skip-cert-verify: true
+  udp: true
+- name: 🌐未核实-实测03
+  type: vless
+  server: 45.63.127.213
+  port: 443
+  udp: true
+  uuid: 73b158d1-ee95-4970-ab37-aa2609612e9f
   tls: true
   servername: itunes.apple.com
-  client-fingerprint: chrome
+  reality-opts:
+    public-key: D5omReftZmNLnHevok5eDP9GvOh3wzXCWMxWcytVFWA
+    short-id: b68f7194
   network: ws
   ws-opts:
     path: /ws
     headers:
       Host: itunes.apple.com
-  reality-opts:
-    public-key: EfNOl6-YAuW-WSg7Op-1YOqKZV9emIuLwH8YPhzc7ms
-    short-id: 772bef67
-- name: 🌐未核实-实测03
-  type: hysteria2
-  server: 52.79.200.27
-  port: 443
-  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
+- name: 🌐未核实-实测04
+  type: ss
+  server: 185.116.173.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  sni: www.bing.com
+- name: 🌐未核实-实测05
+  server: 168.110.215.172
+  port: 8443
+  type: vless
+  uuid: 00f9eb23-97a7-45c2-84f5-2e977eb61a51
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 168.110.215.172
+  udp: true
+- name: 🌐未核实-实测06
+  type: vless
+  server: 172.235.51.71
+  port: 443
+  udp: true
+  uuid: 3c17ead6-201a-4fba-8246-6327b911a1be
+  tls: true
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: rzeXNEmuocvPVMnmettRsJbHQGjQGaZoH7jNw_3GUD8
+    short-id: 4bf84b30
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🌐未核实-实测07
+  server: 213.35.126.38
+  port: 443
+  type: vless
+  uuid: 9744a73b-359d-4524-818d-0935f015692c
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 213.35.126.38
+  udp: true
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🌐未核实-实测08
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: 2fgsbEAn-ALVpjnE4ZTPrzaZY70vVplYwldCnslInE0
+    short-id: 86b80f1e713a33ad
+  server: 2.27.130.64
+  servername: kz.pink-service.ru
+  tls: true
+  type: vless
+  udp: true
+  uuid: 2a33b816-991a-4a10-8dd4-d570758dc484
+  xudp: true
+- alterId: 0
+  cipher: auto
+  port: 1270
+  server: 151.244.213.35
+  servername: xmfhlpy.com
   skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: 🌐未核实-实测09
+- type: vless
+  server: 3.38.178.15
+  port: 443
+  uuid: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  network: tcp
+  tls: true
+  udp: true
+  flow: xtls-rprx-vision
+  servername: canary-9.c2.reg.ap-northeast-2.prod.amr.shield.aws.dev
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE
+    short-id: e04a526b0b09c765
+    support-x25519mlkem768: true
+  name: 🌐未核实-实测10
+- name: 🌐未核实-实测11
+  type: vless
+  server: 172.233.129.172
+  port: 443
+  udp: true
+  uuid: 40a4b915-5e6f-4316-9bb1-e899f30608e3
+  tls: true
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: LWfC_chpo4uDtzJ9VVnuTcf6zTzWKx-LCJAE2Ltl7h4
+    short-id: 5818adc3
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🌐未核实-实测12
+  type: vmess
+  server: 64.204.147.89
+  port: 1270
+  cipher: auto
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  tls: true
+  skip-cert-verify: true
+  network: tcp
+- name: 🌐未核实-实测13
+  type: vmess
+  server: 64.204.147.251
+  port: 1270
+  cipher: auto
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  tls: true
+  skip-cert-verify: true
+  network: tcp
+- name: 🌐未核实-实测14
+  type: vless
+  server: 196.196.148.227
+  port: 443
+  udp: true
+  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
+  tls: true
+  servername: 6d0d3ct.se5.h1clayd.shop
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
+    short-id: 5d790b096b251cd7
+- name: 🌐未核实-实测15
+  type: vless
+  server: 139.162.91.137
+  port: 443
+  udp: true
+  uuid: 5e6575a1-459c-4077-ac3d-92dea966ad7c
+  tls: true
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw
+    short-id: 0c0c806b
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🌐未核实-实测16
+  type: vless
+  server: 6d0d3ct.se5.h1clayd.shop
+  port: 443
+  udp: true
+  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
+  tls: true
+  servername: 6d0d3ct.se5.h1clayd.shop
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
+    short-id: 5d790b096b251cd7
 proxy-groups:
 - name: 节点选择
   type: select
   proxies:
   - 自动选择
-  - 🇺🇸美国-实测01
-  - 🇺🇸美国-实测02
-  - 🇺🇸美国-实测03
-  - 🇭🇰香港-实测01
-  - 🇭🇰香港-实测02
-  - 🇸🇬新加坡-实测01
-  - 🇸🇬新加坡-实测02
-  - 🇸🇬新加坡-实测03
-  - 🇯🇵日本-实测01
-  - 🇹🇼台湾-实测01
-  - 🇰🇷韩国-实测01
+  - 🌐未核实
   - 🌐未核实-实测01
   - 🌐未核实-实测02
   - 🌐未核实-实测03
+  - 🌐未核实-实测04
+  - 🌐未核实-实测05
+  - 🌐未核实-实测06
+  - 🌐未核实-实测07
+  - 🌐未核实-实测08
+  - 🌐未核实-实测09
+  - 🌐未核实-实测10
+  - 🌐未核实-实测11
+  - 🌐未核实-实测12
+  - 🌐未核实-实测13
+  - 🌐未核实-实测14
+  - 🌐未核实-实测15
+  - 🌐未核实-实测16
 - name: 自动选择
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
+  tolerance: 50
   proxies:
-  - 🇺🇸美国-实测01
-  - 🇺🇸美国-实测02
-  - 🇺🇸美国-实测03
-  - 🇭🇰香港-实测01
-  - 🇭🇰香港-实测02
-  - 🇸🇬新加坡-实测01
-  - 🇸🇬新加坡-实测02
-  - 🇸🇬新加坡-实测03
-  - 🇯🇵日本-实测01
-  - 🇹🇼台湾-实测01
-  - 🇰🇷韩国-实测01
   - 🌐未核实-实测01
   - 🌐未核实-实测02
   - 🌐未核实-实测03
-- name: 🇺🇸美国
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  proxies:
-  - 🇺🇸美国-实测01
-  - 🇺🇸美国-实测02
-  - 🇺🇸美国-实测03
-- name: 🇭🇰香港
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  proxies:
-  - 🇭🇰香港-实测01
-  - 🇭🇰香港-实测02
-- name: 🇸🇬新加坡
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  proxies:
-  - 🇸🇬新加坡-实测01
-  - 🇸🇬新加坡-实测02
-  - 🇸🇬新加坡-实测03
-- name: 🇯🇵日本
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  proxies:
-  - 🇯🇵日本-实测01
-- name: 🇹🇼台湾
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  proxies:
-  - 🇹🇼台湾-实测01
-- name: 🇰🇷韩国
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  proxies:
-  - 🇰🇷韩国-实测01
+  - 🌐未核实-实测04
+  - 🌐未核实-实测05
+  - 🌐未核实-实测06
+  - 🌐未核实-实测07
+  - 🌐未核实-实测08
+  - 🌐未核实-实测09
+  - 🌐未核实-实测10
+  - 🌐未核实-实测11
+  - 🌐未核实-实测12
+  - 🌐未核实-实测13
+  - 🌐未核实-实测14
+  - 🌐未核实-实测15
+  - 🌐未核实-实测16
 - name: 🌐未核实
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
+  tolerance: 50
   proxies:
   - 🌐未核实-实测01
   - 🌐未核实-实测02
   - 🌐未核实-实测03
+  - 🌐未核实-实测04
+  - 🌐未核实-实测05
+  - 🌐未核实-实测06
+  - 🌐未核实-实测07
+  - 🌐未核实-实测08
+  - 🌐未核实-实测09
+  - 🌐未核实-实测10
+  - 🌐未核实-实测11
+  - 🌐未核实-实测12
+  - 🌐未核实-实测13
+  - 🌐未核实-实测14
+  - 🌐未核实-实测15
+  - 🌐未核实-实测16
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
 - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
