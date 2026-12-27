@@ -97,5 +97,7 @@ response if ${DisableSharkConfig} == true && ${url} ~= /^https:\/\/portal-portm\
 response if ${DisableSharkConfig} == true && ${url} ~= /^https:\/\/portal-portm\.meituan\.com\/horn\/v1\/modules\/mall_wxapp_init_config/i && ${response.status} == 200 then response.json.jq(`if (.disAbleXXShark?|type)=="number" then .disAbleXXShark=1 else . end`)
 response if ${DisableSharkConfig} == true && ${url} ~= /^https:\/\/dd\.meituan\.com\/config\/msc\/checkList/i && ${response.status} == 200 then response.json.jq(`if (.mscApps?|type)=="array" then .mscApps |= map(if (try (.basicInfo.extraConfig.targetPathPrefetch|type) catch null)=="object" then .basicInfo.extraConfig.targetPathPrefetch |= map_values(if (type=="object") and (.enableShark?|type)=="boolean" then .enableShark=false else . end) else . end) else . end`)
 
+response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/(?:group\/v1\/deal\/searchpage|aggroup\/homepage)/i && ${response.status} == 200 then response.json.jq(`walk(if type=="array" then map(select((type!="object") or ((tojson|test("问小团|xiaotuan";"i"))|not))) else . end)`)
+
 [MitM]
 hostname = apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, bike.meituan.com, portal-portm.meituan.com, wmapi-mt.meituan.com, dd.meituan.com
