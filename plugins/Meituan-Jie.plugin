@@ -12,7 +12,6 @@
 
 # 基于 nono（Xiang-0925/Loon-Plugins）精简稳定版优化，并结合 12.71.402 多轮 HAR 抓包升级：
 # 1. 全部拦截策略改为 REJECT-NO-DROP，防止高频命中降级为 REJECT-DROP 静默丢包。
-# 2. 前置精确 DOMAIN,mquic-mt.meituan.com，并仅针对 PROTOCOL,QUIC 拦截 w-quic / s3plus-quic，不误伤同域名 HTTPS CDN；屏蔽 mads.meituan.com。
 # 4. v1.2.0 架构精简：
 #    - 完全放行酒店旅行：移除 CleanTravelExtras 开关、全部 13 条 apihotel.meituan.com 规则、[Script] 段（meituan.js）及 MitM 中的 apihotel.meituan.com，变为纯原生 [Rule]+[Rewrite] 零 JS 插件。
 #    - 开关页精简：仅保留 CleanBikeAds 与 DisableSharkConfig 两个实测有效开关（DisableSharkConfig 已实测将 wmapi-mt.meituan.com 由 100% 走 Shark 降至 18/28 直连 HTTPS）。
@@ -39,8 +38,6 @@ DOMAIN,dnspod.meituan.httpdns.qcloud.com,REJECT-NO-DROP
 DOMAIN,dnspod.meituan.httpdns.start.qcloud.com,REJECT-NO-DROP
 # Loon 3.5.3 (1008)+ 可将下面一行替换为 DOMAIN-WILDCARD,mquic-*.meituan.com,REJECT-NO-DROP
 DOMAIN-KEYWORD,mquic-,REJECT-NO-DROP
-AND,((DOMAIN,w-quic.meituan.net),(PROTOCOL,QUIC)),REJECT-NO-DROP
-AND,((DOMAIN,s3plus-quic.meituan.net),(PROTOCOL,QUIC)),REJECT-NO-DROP
 IP-CIDR,202.90.108.13/32,REJECT-NO-DROP,no-resolve
 IP-CIDR,202.90.110.46/32,REJECT-NO-DROP,no-resolve
 IP-CIDR,202.90.108.69/32,REJECT-NO-DROP,no-resolve
@@ -97,7 +94,5 @@ response if ${DisableSharkConfig} == true && ${url} ~= /^https:\/\/portal-portm\
 response if ${DisableSharkConfig} == true && ${url} ~= /^https:\/\/portal-portm\.meituan\.com\/horn\/v1\/modules\/mall_wxapp_init_config/i && ${response.status} == 200 then response.json.jq(`if (.disAbleXXShark?|type)=="number" then .disAbleXXShark=1 else . end`)
 response if ${DisableSharkConfig} == true && ${url} ~= /^https:\/\/dd\.meituan\.com\/config\/msc\/checkList/i && ${response.status} == 200 then response.json.jq(`if (.mscApps?|type)=="array" then .mscApps |= map(if (try (.basicInfo.extraConfig.targetPathPrefetch|type) catch null)=="object" then .basicInfo.extraConfig.targetPathPrefetch |= map_values(if (type=="object") and (.enableShark?|type)=="boolean" then .enableShark=false else . end) else . end) else . end`)
 
-response if ${url} ~= /^https?:\/\/assistify\.meituan\.com\//i then response.body.mock("json", `{"code":0,"data":{}}`, 200)
 
 [MitM]
-hostname = apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, bike.meituan.com, portal-portm.meituan.com, wmapi-mt.meituan.com, dd.meituan.com
