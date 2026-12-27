@@ -16,7 +16,6 @@
 # 4. v1.2.0 架构精简：
 #    - 完全放行酒店旅行：移除 CleanTravelExtras 开关、全部 13 条 apihotel.meituan.com 规则、[Script] 段（meituan.js）及 MitM 中的 apihotel.meituan.com，变为纯原生 [Rule]+[Rewrite] 零 JS 插件。
 #    - 开关页精简：仅保留 CleanBikeAds 与 DisableSharkConfig 两个实测有效开关（DisableSharkConfig 已实测将 wmapi-mt.meituan.com 由 100% 走 Shark 降至 18/28 直连 HTTPS）。
-#    - 保留 Shark 拦截说明：抓包显示 apimobile/feedguess/mop/mt-personalcenter/assistify 100% 复用同一套 Shark 域名/IP；若放开 Shark，这些非酒旅页面的 MitM 去广告将全部失效。
 # 5. 安全边界：不拦截 api-phx.meituan.com/gis/api/v1/ad/*（实为城市区划映射）、不拦截 d.meituan.net（WAL 持久队列）、不拦截 h.meituan.com 单车开锁 Shark Push；保留单车特惠购卡/调研有礼与卡券页「福利领卡」。
 
 [Argument]
@@ -24,7 +23,6 @@ CleanBikeAds = switch,true,tag=[单车] 清理福利与下方广告,desc=清空�
 DisableSharkConfig = switch,true,tag=[加速] 关闭部分 Shark 通道,desc=改写外卖/单车/MSC 服务端 shark_switch/enableShark/mmpRequestShark/disAbleXXShark（不动单车开锁推送）；实测已将 wmapi-mt.meituan.com 降至 18/28 直连 HTTPS
 
 [Rule]
-# 注：apimobile/feedguess/mop/mt-personalcenter/assistify 仍 100% 复用下列 Shark 域名/IP，放开会导致非酒旅去广告失效
 DOMAIN,shark-mt.meituan.com,REJECT-NO-DROP
 DOMAIN,shark-default.meituan.com,REJECT-NO-DROP
 DOMAIN,shark-dp.meituan.com,REJECT-NO-DROP
@@ -88,7 +86,6 @@ response if ${CleanBikeAds} == true && ${url} ~= /^https:\/\/bike\.meituan\.com\
 
 # 业务接口按需裁剪（全部补全 response.status == 200 守卫；已完全放行 apihotel.meituan.com 酒店旅行）
 response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/aggroup\/homepage\/(?:display|moduleRefreshV3)/i && ${response.status} == 200 then response.json.jq(`if (.data.modules?|type)=="array" then .data.modules |= map(select((type!="object") or ((.name as $n | ["indexSimplifiedPromotion","MTSkinChange"] | index($n)) == null))) else . end`)
-response if ${url} ~= /^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig/i && ${response.status} == 200 then response.json.jq(`if (.data?|type)=="string" then (.data as $orig | .data = (try ($orig | fromjson | if (.skills|type)=="object" then .skills={} else . end | tojson) catch $orig)) else . end`)
 response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab/i && ${response.status} == 200 then response.json.jq(`if (.data.resource.tabArea?|type)=="array" and ([.data.resource.tabArea[] | select(type=="object") | .tabName] | (index("homepage")!=null and index("mine")!=null)) then .data.resource.tabArea |= map(select((type!="object") or ((.tabName as $n | ["video","xiaotuan"] | index($n)) == null))) else . end`)
 response if ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/display/i && ${response.status} == 200 then response.json.jq(`if (.children?|type)=="array" then .children |= map(select((type!="object") or ((.name as $n | ["mine_walletV3","mine_wallet","mine_serviceV3","mine_service","mine_cross_recommend"] | index($n)) == null))) else . end`)
 response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\//i && ${response.status} == 200 then response.json.jq(`if (.data?|type)=="object" then .data |= ((if (.segmentsV2|type)=="array" then .segmentsV2 |= map(if (type=="object") and (.hotwordSegments|type)=="array" then (.hotwordSegments |= map(select((type!="object") or ((.pageName as $n | ["EntranceHotwordsV2Hotwords","EntranceHotwordsV2ContentCard"] | index($n)) == null)))) | select(.hotwordSegments|length>0) else . end) else . end) | (if (.aiSearchBubble|type)=="object" and (.aiSearchBubble.bubbleTexts|type)=="array" then .aiSearchBubble.bubbleTexts=[] else . end)) else . end`)
