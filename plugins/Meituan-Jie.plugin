@@ -1,8 +1,8 @@
 #!name = 美团去广告·杰版
 #!desc = 净化开屏、底栏视频与小团、搜索热词、购物车推荐、我的页营销与单车福利广告；完全放行酒旅并保留外卖/单车/MSC Shark 降载提速。
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8d/a7/7a/8da77abf-ab16-05f2-9968-4664e0376795/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/512x512bb.jpg
 #!author = nono, TomCatXue
 #!homepage = https://github.com/TomCatXue/MyCookieCenter
-#!icon = https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/refs/heads/main/icons/meituan.png
 #!system = iOS,iPadOS
 #!loon_version = 3.5.1(998)
 #!type = normal
