@@ -99,7 +99,7 @@ response if ${DisableSharkConfig} == true && ${url} ~= /^https:\/\/dd\.meituan\.
 
 response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/(?:group\/v1\/deal\/searchpage|aggroup\/homepage)/i && ${response.status} == 200 then response.json.jq(`walk(if type=="array" then map(select((type!="object") or ((tojson|test("问小团|xiaotuan";"i"))|not))) else . end)`)
 
-response if ${url} ~= /^https?:\/\/(?:portal-portm\.meituan\.com\/horn|assistify\.meituan\.com\/assistant\/(?:homepage|getExperimentConfig))/i && ${response.status} == 200 then response.json.jq(`walk(if type=="array" then map(select((type!="object") or ((tojson|test("吃喝玩乐|问小团|猜你想搜";"i"))|not))) elif type=="object" then with_entries(select((.value|tojson|test("吃喝玩乐";"i"))|not)) else . end)`)
+response if ${url} ~= /^https?:\/\/(?:portal-portm\.meituan\.com\/horn|assistify\.meituan\.com\/assistant\/(?:homepage|getExperimentConfig))/i && ${response.status} == 200 then response.json.jq(`walk(if type=="array" then map(select((type!="object") or ((tojson|test("吃喝玩乐|问小团|猜你想搜";"i"))|not))) elif type=="object" then with_entries(select(((.value|tojson|test("吃喝玩乐";"i"))|not) and ((.key|test("bubble|lottie|anim";"i"))|not))) else . end)`)
 
 [MitM]
 hostname = apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, bike.meituan.com, portal-portm.meituan.com, wmapi-mt.meituan.com, dd.meituan.com
