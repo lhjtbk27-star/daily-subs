@@ -3,6 +3,7 @@
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8d/a7/7a/8da77abf-ab16-05f2-9968-4664e0376795/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/512x512bb.jpg
 #!author = nono, TomCatXue
 #!homepage = https://github.com/TomCatXue/MyCookieCenter
+#!icon = https://raw.githubusercontent.com/TomCatXue/MyCookieCenter/refs/heads/main/icons/meituan.png
 #!system = iOS,iPadOS
 #!loon_version = 3.5.1(998)
 #!type = normal
@@ -15,6 +16,7 @@
 # 4. v1.2.0 架构精简：
 #    - 完全放行酒店旅行：移除 CleanTravelExtras 开关、全部 13 条 apihotel.meituan.com 规则、[Script] 段（meituan.js）及 MitM 中的 apihotel.meituan.com，变为纯原生 [Rule]+[Rewrite] 零 JS 插件。
 #    - 开关页精简：仅保留 CleanBikeAds 与 DisableSharkConfig 两个实测有效开关（DisableSharkConfig 已实测将 wmapi-mt.meituan.com 由 100% 走 Shark 降至 18/28 直连 HTTPS）。
+#    - 保留 Shark 拦截说明：抓包显示 apimobile/feedguess/mop/mt-personalcenter/assistify 100% 复用同一套 Shark 域名/IP；若放开 Shark，这些非酒旅页面的 MitM 去广告将全部失效。
 # 5. 安全边界：不拦截 api-phx.meituan.com/gis/api/v1/ad/*（实为城市区划映射）、不拦截 d.meituan.net（WAL 持久队列）、不拦截 h.meituan.com 单车开锁 Shark Push；保留单车特惠购卡/调研有礼与卡券页「福利领卡」。
 
 [Argument]
@@ -22,6 +24,7 @@ CleanBikeAds = switch,true,tag=[单车] 清理福利与下方广告,desc=清空�
 DisableSharkConfig = switch,true,tag=[加速] 关闭部分 Shark 通道,desc=改写外卖/单车/MSC 服务端 shark_switch/enableShark/mmpRequestShark/disAbleXXShark（不动单车开锁推送）；实测已将 wmapi-mt.meituan.com 降至 18/28 直连 HTTPS
 
 [Rule]
+# 注：apimobile/feedguess/mop/mt-personalcenter/assistify 仍 100% 复用下列 Shark 域名/IP，放开会导致非酒旅去广告失效
 DOMAIN,shark-mt.meituan.com,REJECT-NO-DROP
 DOMAIN,shark-default.meituan.com,REJECT-NO-DROP
 DOMAIN,shark-dp.meituan.com,REJECT-NO-DROP
@@ -94,5 +97,5 @@ response if ${DisableSharkConfig} == true && ${url} ~= /^https:\/\/portal-portm\
 response if ${DisableSharkConfig} == true && ${url} ~= /^https:\/\/portal-portm\.meituan\.com\/horn\/v1\/modules\/mall_wxapp_init_config/i && ${response.status} == 200 then response.json.jq(`if (.disAbleXXShark?|type)=="number" then .disAbleXXShark=1 else . end`)
 response if ${DisableSharkConfig} == true && ${url} ~= /^https:\/\/dd\.meituan\.com\/config\/msc\/checkList/i && ${response.status} == 200 then response.json.jq(`if (.mscApps?|type)=="array" then .mscApps |= map(if (try (.basicInfo.extraConfig.targetPathPrefetch|type) catch null)=="object" then .basicInfo.extraConfig.targetPathPrefetch |= map_values(if (type=="object") and (.enableShark?|type)=="boolean" then .enableShark=false else . end) else . end) else . end`)
 
-
 [MitM]
+hostname = apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, bike.meituan.com, portal-portm.meituan.com, wmapi-mt.meituan.com, dd.meituan.com
