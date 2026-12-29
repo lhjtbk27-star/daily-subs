@@ -1,27 +1,26 @@
 {
- "date": "2026-12-28",
- "updated_at": "2026-12-28T09:56:12+08:00",
+ "date": "2026-12-29",
+ "updated_at": "2026-12-29T11:01:18+08:00",
  "ok": true,
  "note": "daily pack updated",
  "sources": 10,
  "sources_ok": 9,
- "deduped": 1975,
- "tested": 1975,
- "delay_ok": 1455,
- "exit_checked": 179,
- "final": 68,
+ "deduped": 2063,
+ "tested": 2063,
+ "delay_ok": 1545,
+ "exit_checked": 149,
+ "final": 70,
  "by_country": {
   "US": 15,
   "SG": 7,
-  "HK": 6,
+  "HK": 8,
   "JP": 8,
   "TW": 2,
-  "KR": 4,
+  "KR": 5,
   "GB": 5,
   "DE": 5,
   "NL": 5,
   "FR": 5,
-  "CA": 5,
-  "AU": 1
+  "CA": 5
  }
 }
