@@ -6,54 +6,80 @@ ipv6: false
 proxies:
 - name: 🌐未核实-实测01
   type: socks5
+  server: 47.243.173.50
+  port: 11211
+  username: '111'
+  password: '111'
+- name: 🌐未核实-实测02
+  type: socks5
+  server: 183.106.215.208
+  port: 1080
+- name: 🌐未核实-实测03
+  type: socks5
   server: 8.210.157.145
   port: 6666
   username: '6666'
   password: '6666'
-- name: 🌐未核实-实测02
-  server: 43.200.1.210
-  port: 443
-  type: trojan
-  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
-  sni: 43.200.1.210
+- obfs: salamander
+  obfs-password: KCxd7iT2uwrrWvLM
+  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
+  port: 8444
+  server: 66.70.179.198
   skip-cert-verify: true
-  udp: true
-- name: 🌐未核实-实测03
-  type: vless
-  server: 45.63.127.213
-  port: 443
-  udp: true
-  uuid: 73b158d1-ee95-4970-ab37-aa2609612e9f
-  tls: true
-  servername: itunes.apple.com
-  reality-opts:
-    public-key: D5omReftZmNLnHevok5eDP9GvOh3wzXCWMxWcytVFWA
-    short-id: b68f7194
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- name: 🌐未核实-实测04
-  type: ss
-  server: 185.116.173.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
+  sni: vpn.local
+  type: hysteria2
+  name: 🌐未核实-实测04
 - name: 🌐未核实-实测05
-  server: 168.110.215.172
-  port: 8443
+  server: amer.4x0.ir
+  port: 443
   type: vless
-  uuid: 00f9eb23-97a7-45c2-84f5-2e977eb61a51
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 168.110.215.172
+  uuid: ec1ad754-4ac8-4ed2-af70-2994fa95b1ea
+  tls: true
+  alpn:
+  - h2
+  - http/1.1
+  servername: amer.4x0.ir
+  client-fingerprint: chrome
+  network: tcp
   udp: true
 - name: 🌐未核实-实测06
+  server: 178.20.46.61
+  port: 2053
+  type: vless
+  client-fingerprint: chrome
+  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
+  network: tcp
+  tls: true
+  servername: spbu.ru
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ
+    short-id: be6f7f3b9e3a816c
+- type: ss
+  server: 169.197.141.84
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: TyWIy6paiFUX
+  udp: true
+  name: 🌐未核实-实测07
+- name: 🌐未核实-实测08
+  type: vless
+  server: 104.21.72.148
+  port: 443
+  uuid: f975886f-e0e5-4b19-8c2d-e837be502d1a
+  tls: true
+  servername: app1.xive.org
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws-d3612bae
+    headers:
+      Host: app1.xive.org
+- name: 🌐未核实-实测09
+  type: socks5
+  server: 139.162.78.109
+  port: 1080
+- name: 🌐未核实-实测10
   type: vless
   server: 172.235.51.71
   port: 443
@@ -70,138 +96,29 @@ proxies:
     path: /ws
     headers:
       Host: itunes.apple.com
-- name: 🌐未核实-实测07
-  server: 213.35.126.38
-  port: 443
-  type: vless
-  uuid: 9744a73b-359d-4524-818d-0935f015692c
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 213.35.126.38
-  udp: true
-- client-fingerprint: chrome
-  encryption: none
-  flow: xtls-rprx-vision
-  name: 🌐未核实-实测08
-  network: tcp
-  port: 443
-  reality-opts:
-    public-key: 2fgsbEAn-ALVpjnE4ZTPrzaZY70vVplYwldCnslInE0
-    short-id: 86b80f1e713a33ad
-  server: 2.27.130.64
-  servername: kz.pink-service.ru
-  tls: true
-  type: vless
-  udp: true
-  uuid: 2a33b816-991a-4a10-8dd4-d570758dc484
-  xudp: true
-- alterId: 0
-  cipher: auto
-  port: 1270
-  server: 151.244.213.35
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: 🌐未核实-实测09
-- type: vless
-  server: 3.38.178.15
-  port: 443
-  uuid: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  network: tcp
-  tls: true
-  udp: true
-  flow: xtls-rprx-vision
-  servername: canary-9.c2.reg.ap-northeast-2.prod.amr.shield.aws.dev
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE
-    short-id: e04a526b0b09c765
-    support-x25519mlkem768: true
-  name: 🌐未核实-实测10
 - name: 🌐未核实-实测11
-  type: vless
-  server: 172.233.129.172
-  port: 443
+  type: hysteria2
+  server: 82.117.87.133
+  port: 20011
+  password: 7bd7c4aa-52c4-482c-bdcc-e7380fa6b5fe
   udp: true
-  uuid: 40a4b915-5e6f-4316-9bb1-e899f30608e3
-  tls: true
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: LWfC_chpo4uDtzJ9VVnuTcf6zTzWKx-LCJAE2Ltl7h4
-    short-id: 5818adc3
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
+  sni: metrics.prismix.cc
+  obfs: salamander
+  obfs-password: -bgbhGhG9yC-MCAQ6pJCHuycKqC7y9V5gXw_mKv8qpE
 - name: 🌐未核实-实测12
-  type: vmess
-  server: 64.204.147.89
-  port: 1270
-  cipher: auto
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  tls: true
-  skip-cert-verify: true
-  network: tcp
-- name: 🌐未核实-实测13
-  type: vmess
-  server: 64.204.147.251
-  port: 1270
-  cipher: auto
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  tls: true
-  skip-cert-verify: true
-  network: tcp
-- name: 🌐未核实-实测14
-  type: vless
-  server: 196.196.148.227
+  server: 62.146.230.40
   port: 443
-  udp: true
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
+  type: vless
+  uuid: e36f1245-150f-41bb-a3ec-01c662c98994
   tls: true
-  servername: 6d0d3ct.se5.h1clayd.shop
-  client-fingerprint: firefox
+  flow: xtls-rprx-vision
   reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
-- name: 🌐未核实-实测15
-  type: vless
-  server: 139.162.91.137
-  port: 443
-  udp: true
-  uuid: 5e6575a1-459c-4077-ac3d-92dea966ad7c
-  tls: true
-  servername: itunes.apple.com
+    public-key: XZVFWDs8_LVsmAsqRQxosqasifEKa7ckuc_7V6r9kkU
+    short-id: 3da6a1221cab7b2f
+  servername: www.ubuntu.com
   client-fingerprint: chrome
-  reality-opts:
-    public-key: 4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw
-    short-id: 0c0c806b
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- name: 🌐未核实-实测16
-  type: vless
-  server: 6d0d3ct.se5.h1clayd.shop
-  port: 443
+  network: tcp
   udp: true
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-  tls: true
-  servername: 6d0d3ct.se5.h1clayd.shop
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
 proxy-groups:
 - name: 节点选择
   type: select
@@ -220,10 +137,6 @@ proxy-groups:
   - 🌐未核实-实测10
   - 🌐未核实-实测11
   - 🌐未核实-实测12
-  - 🌐未核实-实测13
-  - 🌐未核实-实测14
-  - 🌐未核实-实测15
-  - 🌐未核实-实测16
 - name: 自动选择
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -242,10 +155,6 @@ proxy-groups:
   - 🌐未核实-实测10
   - 🌐未核实-实测11
   - 🌐未核实-实测12
-  - 🌐未核实-实测13
-  - 🌐未核实-实测14
-  - 🌐未核实-实测15
-  - 🌐未核实-实测16
 - name: 🌐未核实
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -264,10 +173,6 @@ proxy-groups:
   - 🌐未核实-实测10
   - 🌐未核实-实测11
   - 🌐未核实-实测12
-  - 🌐未核实-实测13
-  - 🌐未核实-实测14
-  - 🌐未核实-实测15
-  - 🌐未核实-实测16
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
 - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
