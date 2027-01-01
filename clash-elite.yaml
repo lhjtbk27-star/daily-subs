@@ -4,82 +4,130 @@ mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 🌐未核实-实测01
-  type: socks5
-  server: 47.243.173.50
-  port: 11211
-  username: '111'
-  password: '111'
-- name: 🌐未核实-实测02
-  type: socks5
-  server: 183.106.215.208
-  port: 1080
-- name: 🌐未核实-实测03
-  type: socks5
-  server: 8.210.157.145
-  port: 6666
-  username: '6666'
-  password: '6666'
-- obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  port: 8444
-  server: 66.70.179.198
-  skip-cert-verify: true
-  sni: vpn.local
-  type: hysteria2
-  name: 🌐未核实-实测04
-- name: 🌐未核实-实测05
-  server: amer.4x0.ir
-  port: 443
-  type: vless
-  uuid: ec1ad754-4ac8-4ed2-af70-2994fa95b1ea
-  tls: true
-  alpn:
-  - h2
-  - http/1.1
-  servername: amer.4x0.ir
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🌐未核实-实测06
-  server: 178.20.46.61
-  port: 2053
-  type: vless
-  client-fingerprint: chrome
-  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
-  network: tcp
-  tls: true
-  servername: spbu.ru
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ
-    short-id: be6f7f3b9e3a816c
 - type: ss
   server: 169.197.141.84
   port: 443
   cipher: chacha20-ietf-poly1305
   password: TyWIy6paiFUX
   udp: true
-  name: 🌐未核实-实测07
-- name: 🌐未核实-实测08
-  type: vless
-  server: 104.21.72.148
-  port: 443
-  uuid: f975886f-e0e5-4b19-8c2d-e837be502d1a
-  tls: true
-  servername: app1.xive.org
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws-d3612bae
-    headers:
-      Host: app1.xive.org
-- name: 🌐未核实-实测09
+  name: 🇺🇸美国-实测01
+- name: 🇭🇰香港-实测01
   type: socks5
-  server: 139.162.78.109
+  server: 8.210.157.145
+  port: 6666
+  username: '6666'
+  password: '6666'
+- name: 🇰🇷韩国-实测01
+  type: socks5
+  server: 183.106.215.208
   port: 1080
-- name: 🌐未核实-实测10
+- name: 🌐未核实-实测01
+  type: socks5
+  server: 8.217.208.190
+  port: 3060
+  username: '123'
+  password: '123'
+- name: 🌐未核实-实测02
+  type: socks5
+  server: 47.242.19.215
+  port: 8899
+  username: admin
+  password: admin
+- name: 🌐未核实-实测03
+  type: socks5
+  server: 47.243.173.50
+  port: 11211
+  username: '111'
+  password: '111'
+- name: 🌐未核实-实测04
+  server: 47.103.146.126
+  port: 7360
+  type: ss
+  cipher: aes-128-gcm
+  password: hujqk3mw215gsiodv849
+  udp: true
+- name: 🌐未核实-实测05
+  type: vless
+  server: 23.238.36.72
+  port: 443
+  uuid: 05618594-885a-4c9d-91f2-39e3c59a597d
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: bOtgtp93iOasGrybAzLs50xivbZWbmReT2zD7k7-G10
+    short-id: 6b15fd7d569bef61
+- name: 🌐未核实-实测06
+  type: vless
+  server: 47.251.172.5
+  port: 443
+  uuid: d37e011f-9db7-4a80-ad00-7ebdaf07a04e
+  udp: true
+  tls: true
+  servername: www.intel.com
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: mBXv6dcwQX-O7qOdDzP2Z5OIy84BDo_ssfQKGFKPVWs
+    short-id: 8c83497c
+- name: 🌐未核实-实测07
+  type: vless
+  server: 47.77.194.87
+  port: 443
+  uuid: 330c5b48-03e8-4d84-b7eb-4b08d2753d11
+  udp: true
+  tls: true
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: oEOM6X4syw4a-oiJfNDR-bay72nCcT-ZBdo_8lj8E0E
+    short-id: b09a2f4d1f4e72c9
+- name: 🌐未核实-实测08
+  server: 216.36.104.172
+  port: 443
+  type: vless
+  uuid: a28bb68e-eb8b-41b1-b6c8-5deaf2990752
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: PNSruSTZOrwZuhZY_ZWqT4sZLa_21a7liLtXD3yd1i4
+    short-id: a5a42e66edf5db1f
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🌐未核实-实测09
+  type: vless
+  server: 216.167.91.169
+  port: 443
+  uuid: 31c94baf-cd77-41e0-b170-f1de6ae3d15c
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: BwbIjnL51uMHllelEScL3Z3ElRhF9p5y-yD61OQ-lVU
+    short-id: d6cd640b1c990d5a
+- server: 178.214.127.50
+  port: 443
+  type: vless
+  uuid: 4e20435d-755d-49b5-894c-5e068b21389a
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: s4z21lap4a.mail.ru
+  reality-opts:
+    public-key: nxD-AQQE9AvwyyZbE-_MRKROgEIiaiUM_eF-UtpecTg
+    short-id: 208fcaa5883d97bb
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  name: 🌐未核实-实测10
+- name: 🌐未核实-实测11
   type: vless
   server: 172.235.51.71
   port: 443
@@ -96,35 +144,84 @@ proxies:
     path: /ws
     headers:
       Host: itunes.apple.com
-- name: 🌐未核实-实测11
-  type: hysteria2
-  server: 82.117.87.133
-  port: 20011
-  password: 7bd7c4aa-52c4-482c-bdcc-e7380fa6b5fe
-  udp: true
-  sni: metrics.prismix.cc
-  obfs: salamander
-  obfs-password: -bgbhGhG9yC-MCAQ6pJCHuycKqC7y9V5gXw_mKv8qpE
 - name: 🌐未核实-实测12
-  server: 62.146.230.40
+  type: socks5
+  server: 66.80.2.252
+  port: 62000
+  username: usereb7d
+  password: c0a34a
+- name: 🌐未核实-实测13
+  type: vless
+  server: 185.186.76.37
+  port: 443
+  uuid: ef52d135-09a8-4a4d-990b-c63a1df4dda1
+  udp: true
+  tls: true
+  servername: www.googletagmanager.com
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 8-DLo66aDgcliFsdGULhe5QYOJf0cG6WpHvRF8i_h2E
+    short-id: fcea5dee
+- name: 🌐未核实-实测14
+  server: sg-sg-003.superfast-vpn.com
   port: 443
   type: vless
-  uuid: e36f1245-150f-41bb-a3ec-01c662c98994
+  uuid: 8673eeae-6eb2-4161-bc64-eae476d74990
   tls: true
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: XZVFWDs8_LVsmAsqRQxosqasifEKa7ckuc_7V6r9kkU
-    short-id: 3da6a1221cab7b2f
-  servername: www.ubuntu.com
+    public-key: _Vh-CYHiog3kK0YFRlSAn3pqbZxzT2UMaEfdpzafhHY
+    short-id: 2a51b55c
+  servername: www.googletagmanager.com
   client-fingerprint: chrome
   network: tcp
   udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  name: 🌐未核实-实测15
+  network: ws
+  port: 443
+  server: 82.148.239.211
+  servername: de10-ru.node.aleque-cdn.net
+  tls: true
+  type: vless
+  udp: true
+  uuid: bbc9327b-666a-42c2-b6df-0e41f4ca2322
+  ws-opts:
+    headers:
+      Host: de10-ru.node.aleque-cdn.net
+      User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like
+        Gecko) Chrome/68.0.3440.1805 Safari/537.36 MVisionPlayer/1.0.0.0
+    path: /entry/aleque/de10
+  xudp: true
+- type: vless
+  server: sg-sg-003.superfast-vpn.com
+  port: 443
+  uuid: 8673eeae-6eb2-4161-bc64-eae476d74990
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.googletagmanager.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: _Vh-CYHiog3kK0YFRlSAn3pqbZxzT2UMaEfdpzafhHY
+    short-id: 2a51b55c
+  name: 🌐未核实-实测16
 proxy-groups:
 - name: 节点选择
   type: select
   proxies:
   - 自动选择
+  - 🇺🇸美国
+  - 🇭🇰香港
+  - 🇰🇷韩国
   - 🌐未核实
+  - 🇺🇸美国-实测01
+  - 🇭🇰香港-实测01
+  - 🇰🇷韩国-实测01
   - 🌐未核实-实测01
   - 🌐未核实-实测02
   - 🌐未核实-实测03
@@ -137,12 +234,19 @@ proxy-groups:
   - 🌐未核实-实测10
   - 🌐未核实-实测11
   - 🌐未核实-实测12
+  - 🌐未核实-实测13
+  - 🌐未核实-实测14
+  - 🌐未核实-实测15
+  - 🌐未核实-实测16
 - name: 自动选择
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
+  - 🇺🇸美国-实测01
+  - 🇭🇰香港-实测01
+  - 🇰🇷韩国-实测01
   - 🌐未核实-实测01
   - 🌐未核实-实测02
   - 🌐未核实-实测03
@@ -155,6 +259,31 @@ proxy-groups:
   - 🌐未核实-实测10
   - 🌐未核实-实测11
   - 🌐未核实-实测12
+  - 🌐未核实-实测13
+  - 🌐未核实-实测14
+  - 🌐未核实-实测15
+  - 🌐未核实-实测16
+- name: 🇺🇸美国
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇺🇸美国-实测01
+- name: 🇭🇰香港
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇭🇰香港-实测01
+- name: 🇰🇷韩国
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇰🇷韩国-实测01
 - name: 🌐未核实
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -173,6 +302,10 @@ proxy-groups:
   - 🌐未核实-实测10
   - 🌐未核实-实测11
   - 🌐未核实-实测12
+  - 🌐未核实-实测13
+  - 🌐未核实-实测14
+  - 🌐未核实-实测15
+  - 🌐未核实-实测16
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
 - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
