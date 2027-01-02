@@ -1,2 +1,53 @@
-🇯🇵日本·01 = AnyTLS,168.110.45.7,8444,"d97d007d55ba3d5ce8184c626c036550",sni=www.bing.com,skip-cert-verify=true,udp=true
-🇯🇵日本·02 = AnyTLS,161.33.185.142,8444,"ac57971f6903eabaf989b22d1b149c50",sni=www.bing.com,skip-cert-verify=true,udp=true
+✅日本 10+MB/s 27f5f0 = AnyTLS,161.33.185.142,8444,"ac57971f6903eabaf989b22d1b149c50",sni=www.bing.com,skip-cert-verify=true,udp=true
+[zhuhaiuk] JP - zhuhai.uk | 1000ms = Socks5,103.248.150.238,42000,"tB4vN7qP","J5rM2xL9",udp=true
+JP - zhuhai.uk = Hysteria2,38.47.105.5,8443,"vps_hy2_password_2026",sni=bing.com,skip-cert-verify=true,udp=true
+JP - zhuhai.uk 03 = https,brd.superproxy.io,44445,"brd-customer-hl_5922b011-zone-isp_proxy1-ip-51.241.112.99","ej99iry3hdgo"
+(US) Technology Co. Ltd. = Shadowsocks,8.216.15.55,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·2 = Shadowsocks,8.216.9.217,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·3 = Shadowsocks,8.209.245.25,5555,aes-256-gcm,"123456",udp=true
+[zhuhaiuk] JP - zhuhai.uk 02 | 855ms = https,fan.571589.xyz,443,sni=fan.571589.xyz,skip-cert-verify=true
+[freeSub] D🔴🇯🇵hos[🤖💬🎵✈️]_dokng.com_736d60c9 | 987ms = Socks5,103.248.150.66,42000,"paZFN3JA","EGJDy5Kg",udp=true
+[freeSub] D🔴🇯🇵hos_dokng.com_08b43c94 | 1000ms = Socks5,103.248.150.166,42000,"x0dM1dTw","ZWCdC3C1",udp=true
+[freeSub] U⚪🇯🇵ukn_dokng.com_4900a88a | 1001ms = Socks5,103.248.150.50,42000,"paZFN3JA","EGJDy5Kg",udp=true
+[freeSub] D🔴🇯🇵mob[🤖💬🔮🧩]_dokng.com_9fae457d | 1749ms = https,fan.587475.xyz,443,sni=fan.587475.xyz
+[roosterkid] 🇯🇵[openproxylist.com] ss-JP | 2135ms = Shadowsocks,47.91.18.202,5555,aes-256-gcm,"123456",udp=true
+🇯🇵[www.v2nodes.com] ss-JP-1625... #8 = Shadowsocks,8.216.18.189,5555,aes-256-gcm,"123456",udp=true
+🇯🇵[www.v2nodes.com] ss-JP-1625... #19 = Shadowsocks,47.74.18.249,5555,aes-256-gcm,"123456",udp=true
+🇯🇵 日本 | JPN #3 = Shadowsocks,47.103.146.126,7360,aes-128-gcm,"hujqk3mw215gsiodv849",udp=true
+[freeSub#001] C🟠🇯🇵hos[🤖🎞️🐙]_dokng.com_9fec2a5f = https,18.182.134.122,443,skip-cert-verify=true
+Limited = VMess,116.206.92.180,443,auto,"a7e26545-0fb8-4d50-94bc-3740d57a33e8",transport=tcp,alterId=0,over-tls=false,udp=true
+(US) Technology Co. Ltd.·4 = Shadowsocks,8.209.222.150,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·5 = Shadowsocks,8.216.7.48,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·6 = Shadowsocks,8.209.221.183,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·7 = Shadowsocks,8.216.5.230,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·8 = Shadowsocks,8.216.15.46,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·9 = Shadowsocks,8.216.4.146,5555,aes-256-gcm,"123456",udp=true
+Cloud LLC = Shadowsocks,47.74.9.21,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·10 = Shadowsocks,8.209.199.75,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·11 = Shadowsocks,8.216.10.204,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·12 = Shadowsocks,8.209.236.2,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·13 = Shadowsocks,8.211.174.191,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·14 = Shadowsocks,8.216.9.15,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·15 = Shadowsocks,8.209.198.176,5555,aes-256-gcm,"123456",udp=true
+Limited·2 = Shadowsocks,82.47.148.27,19999,aes-256-gcm,"ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",udp=true
+Cloud LLC·2 = Shadowsocks,47.74.27.11,5555,aes-256-gcm,"123456",udp=true
+Cloud LLC·3 = Shadowsocks,47.74.40.77,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·16 = Shadowsocks,8.216.8.135,5555,aes-256-gcm,"123456",udp=true
+Technologies Inc. = Shadowsocks,jp.sth-outline.giize.com,1081,chacha20-ietf-poly1305,"zfIzZ8ra2qDXGu9LthR1uA",udp=true
+Limited·3 = Shadowsocks,163.8.44.18,19999,aes-256-gcm,"ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",udp=true
+Limited·4 = VMess,82.47.148.26,1270,auto,"5c040f1d-45db-43bd-8d46-e4950e433735",transport=tcp,alterId=0,over-tls=true,sni=xmfhlpy.com,udp=true
+Limited·5 = VMess,82.47.148.8,1270,auto,"5c040f1d-45db-43bd-8d46-e4950e433735",transport=tcp,alterId=0,over-tls=true,sni=xmfhlpy.com,udp=true
+Corporation = VMess,161.33.20.255,8880,auto,"e0856508-d693-450a-a099-455091dc4f25",transport=ws,path=/e0856508-d693-450a-a099-455091dc4f25-vm,alterId=0,over-tls=false,udp=true
+Limited·6 = VMess,163.8.44.17,1270,auto,"5c040f1d-45db-43bd-8d46-e4950e433735",transport=tcp,alterId=0,over-tls=true,sni=xmfhlpy.com,udp=true
+Limited·7 = VMess,82.47.148.6,11371,auto,"5c040f1d-45db-43bd-8d46-e4950e433735",transport=tcp,alterId=0,over-tls=true,sni=xmfhlpy.com,udp=true
+(US) Technology Co. Ltd.·17 = Shadowsocks,8.216.3.160,5555,aes-256-gcm,"123456",udp=true
+Limited·8 = VMess,82.47.148.15,11371,auto,"5c040f1d-45db-43bd-8d46-e4950e433735",transport=tcp,alterId=0,over-tls=true,sni=xmfhlpy.com,udp=true
+Limited·9 = VMess,82.47.148.35,1270,auto,"5c040f1d-45db-43bd-8d46-e4950e433735",transport=tcp,alterId=0,over-tls=true,sni=xmfhlpy.com,udp=true
+Limited·10 = VMess,82.47.148.17,1270,auto,"5c040f1d-45db-43bd-8d46-e4950e433735",transport=tcp,alterId=0,over-tls=true,sni=xmfhlpy.com,udp=true
+(US) Technology Co. Ltd.·18 = Shadowsocks,8.209.249.205,5555,aes-256-gcm,"123456",udp=true
+Cloud LLC·4 = Shadowsocks,47.74.0.207,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·19 = Shadowsocks,8.211.154.126,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·20 = Shadowsocks,8.216.7.248,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·21 = Shadowsocks,8.216.11.25,5555,aes-256-gcm,"123456",udp=true
+(US) Technology Co. Ltd.·22 = Shadowsocks,8.216.9.142,5555,aes-256-gcm,"123456",udp=true
+LLC = Shadowsocks,47.91.15.175,5555,aes-256-gcm,"123456",udp=true

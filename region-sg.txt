@@ -1,4 +1,21 @@
-🇸🇬新加坡·01 = Hysteria2,54.254.185.207,443,"7e68e32f-8015-4f37-9082-70e8b0b58043",sni=www.bing.com,skip-cert-verify=true,udp=true
-🇸🇬新加坡·02 = VLESS,54.254.185.207,443,"7e68e32f-8015-4f37-9082-70e8b0b58043",transport=tcp,flow=xtls-rprx-vision,over-tls=true,sni=api-uat.gppsizestream.link,tls-profile=chrome,public-key="x8aCD8cJtkDvAjcRrcMG05MNiwh11LaKg70KIRvfN0g",short-id=819a87bf1651bf44,udp=true
-🇸🇬新加坡·03 = VLESS,153.76.249.188,443,"5dd77050-4f65-47be-90f8-2d64e69bc47f",transport=tcp,flow=xtls-rprx-vision,over-tls=true,sni=www.ubuntu.com,tls-profile=chrome,public-key="rK0XMkfOhY0bmtRPMqlYFIdHNp_ykgTGKJak5yh3NCk",short-id=9ac65dd266d4055d,udp=true
-🇸🇬新加坡·04 = VLESS,79.108.225.138,443,"6db4d345-bd57-4c36-8561-6a4712023052",transport=tcp,flow=xtls-rprx-vision,over-tls=true,sni=www.ubuntu.com,tls-profile=chrome,public-key="7ufEc2nHBrxBugNoPSCPgQ1DXGhq-szSm9Hprtw7KTY",short-id=d8b20d21aab3e60c,udp=true
+✅新加坡 1-3MB/s 2881ac = https,154.26.138.241,443,skip-cert-verify=true
+✅新加坡 1-3MB/s 28675e = https,185.250.38.137,443,skip-cert-verify=true
+✅新加坡 <1MB/s 28ff68 = https,154.26.139.7,443,skip-cert-verify=true
+✅新加坡 <1MB/s c1acf5 = https,154.26.138.240,443,skip-cert-verify=true
+✅新加坡 <1MB/s ee4f34 = https,154.26.138.186,443,skip-cert-verify=true
+✅新加坡 <1MB/s 8846f9 = https,154.26.138.157,443,skip-cert-verify=true
+✅[freeSub] C🟠🇸🇬hos[🤖💬🔮🎵]_dokng.com_758c9a6d | 1867ms = https,154.26.138.248,443,skip-cert-verify=true
+✅[freeSub] D🔴🇸🇬hos[🤖💬🔮🧩]_dokng.com_77149144 | 1505ms = https,154.26.138.78,443,skip-cert-verify=true
+✅新加坡 <1MB/s 23de07 = https,154.26.138.249,443,skip-cert-verify=true
+✅新加坡 <1MB/s 0d1a93 = https,154.26.139.29,443,skip-cert-verify=true
+✅新加坡 <1MB/s e6f1f4 = https,154.26.138.236,443,skip-cert-verify=true
+✅新加坡 1-3MB/s d59570 = https,154.26.138.253,443,skip-cert-verify=true
+✅新加坡 <1MB/s 0e702e = https,154.26.138.244,443,skip-cert-verify=true
+✅新加坡 <1MB/s 331a11 = https,154.26.138.216,443,skip-cert-verify=true
+✅新加坡 <1MB/s 4d3ae2 = https,154.26.139.24,443,skip-cert-verify=true
+✅新加坡 1-3MB/s 0b994a = https,154.26.138.233,443,skip-cert-verify=true
+Limited = Shadowsocks,149.88.107.37,19999,aes-256-gcm,"ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",udp=true
+Pte Ltd = VMess,195.133.135.238,10086,auto,"b831381d-6324-4d53-ad4f-8cda48b30811",transport=tcp,alterId=0,over-tls=false,udp=true
+Limited·2 = VMess,178.83.114.35,1270,auto,"5c040f1d-45db-43bd-8d46-e4950e433735",transport=tcp,alterId=0,over-tls=true,sni=xmfhlpy.com,udp=true
+Limited·3 = VMess,178.83.114.78,11371,auto,"5c040f1d-45db-43bd-8d46-e4950e433735",transport=tcp,alterId=0,over-tls=true,sni=xmfhlpy.com,udp=true
+Limited·4 = VMess,178.83.114.69,11371,auto,"5c040f1d-45db-43bd-8d46-e4950e433735",transport=tcp,alterId=0,over-tls=true,sni=xmfhlpy.com,udp=true

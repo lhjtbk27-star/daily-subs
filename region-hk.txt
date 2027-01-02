@@ -1,2 +1,9 @@
-🇭🇰香港·01 = Socks5,8.210.157.145,6666,"6666","6666",udp=true
-🇭🇰香港·02 = HTTP,brd.superproxy.io,44445,"brd-customer-hl_7fe8f58f-zone-isp_proxy112-ip-142.111.237.164","5lojl2k5wd2k",over-tls=true,udp=false
+✅🇭🇰香港-实测01 = Socks5,8.210.157.145,6666,"6666","6666",udp=true
+HK - zhuhai.uk = Socks5,47.243.225.10,8888,"123","123",udp=true
+HK - zhuhai.uk 02 = Socks5,47.239.71.70,11601,"123","123",udp=true
+[zhuhaiuk] HK - zhuhai.uk 02 | 3645ms = Socks5,8.217.208.190,3060,"123","123",udp=true
+🇭🇰 Hong Kong SAR China - Hong Kong | 8.217.1.203:8443 = VLESS,8.217.1.203,8443,"8b17beac-b143-447d-aa68-14cbb121a602",transport=tcp,flow=xtls-rprx-vision,over-tls=true,sni=www.apple.com,tls-profile=chrome,public-key="74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38",short-id=0bf55f64,udp=true
+Cloud HK Limited = Shadowsocks,38.54.59.102,443,aes-256-gcm,"pKEW8JPByTVTLtM",udp=true
+node = VMess,38.55.96.246,2082,auto,"e8d0f1ad-1b9c-4d92-a334-449dc4c38ff8",transport=ws,path=/vmess,alterId=0,over-tls=false,udp=true
+Network Inc. = VMess,156.245.232.239,35043,auto,"b15e481d-17e4-41a8-84c2-23d4f0514d9a",transport=ws,path=/,host=156.245.232.239,alterId=0,over-tls=false,udp=true
+Cloud LLC = VMess,47.86.198.75,80,auto,"f0d3987f-84f5-417d-95ad-2a2f3df2a00c",transport=ws,path=/spn.html,alterId=0,over-tls=false,udp=true
