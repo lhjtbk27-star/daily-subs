@@ -1,15 +1,15 @@
 {
- "date": "2027-01-01",
- "updated_at": "2027-01-01T09:54:48+08:00",
+ "date": "2027-01-02",
+ "updated_at": "2027-01-02T09:45:04+08:00",
  "ok": true,
  "note": "daily pack updated",
  "sources": 10,
  "sources_ok": 10,
- "deduped": 2794,
+ "deduped": 2799,
  "tested": 2500,
- "delay_ok": 2012,
- "exit_checked": 110,
- "final": 75,
+ "delay_ok": 1974,
+ "exit_checked": 112,
+ "final": 74,
  "by_country": {
   "US": 15,
   "SG": 8,
@@ -22,7 +22,6 @@
   "NL": 5,
   "FR": 5,
   "CA": 5,
-  "AU": 2,
-  "ME": 1
+  "AU": 2
  }
 }
