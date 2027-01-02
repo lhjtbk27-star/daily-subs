@@ -1,0 +1,13 @@
+🌐其他·01 = Socks5,47.243.173.50,11211,"111","111",udp=true
+🌐其他·02 = Socks5,47.242.19.215,8899,"admin","admin",udp=true
+🌐其他·03 = Hysteria2,150.251.142.35,8443,"ad34d129-3ba6-4c2b-a3d4-b0c05a05bca7",sni=speedtestmark.com,udp=true
+🌐其他·04 = Socks5,66.80.2.252,62000,"usereb7d","c0a34a",udp=true
+🌐其他·05 = Shadowsocks,186.244.210.86,443,chacha20-ietf-poly1305,"4sIdEb9TScUFhlEu3Dg-R99pqkcJ-iOVwp6tWffVkQc",udp=true
+🌐其他·06 = Shadowsocks,169.58.46.72,8388,aes-256-gcm,"rkNqU6U3TSbqsET81+XXz2omLJrPEStpZrO4+waMn2c=",udp=true
+🌐其他·07 = VLESS,153.70.230.18,4433,"610e8f09-898e-4c97-9751-e36a5617988e",transport=tcp,flow=xtls-rprx-vision,over-tls=true,sni=media11139cff.juivert.ir,public-key="OtEa6-ZalxucIadAE-t3oClLdRS-pIxSCGDsYpPWjS4",short-id=322ee1a4154b5187,udp=true
+🌐其他·08 = VLESS,47.251.172.5,443,"d37e011f-9db7-4a80-ad00-7ebdaf07a04e",transport=tcp,flow=xtls-rprx-vision,over-tls=true,sni=www.intel.com,public-key="mBXv6dcwQX-O7qOdDzP2Z5OIy84BDo_ssfQKGFKPVWs",short-id=8c83497c,udp=true
+🌐其他·09 = Socks5,151.246.108.99,42000,"h87527jJ","fAgE2jqK",udp=true
+🌐其他·10 = VLESS,82.148.239.211,443,"bbc9327b-666a-42c2-b6df-0e41f4ca2322",transport=ws,path=/entry/aleque/de10,host=de10-ru.node.aleque-cdn.net,over-tls=true,sni=de10-ru.node.aleque-cdn.net,udp=true
+🌐其他·11 = VLESS,89.105.212.7,443,"f05abbe5-07a0-423b-b80f-a68bafda56e0",transport=tcp,flow=xtls-rprx-vision,over-tls=true,sni=metrics.wetkiss.ru,public-key="NIcKKR3vzjGF-VfOr7WATFr_PhiV3StVl3gaxy8LExA",short-id=d27809ab7c93561d,udp=true
+🌐其他·12 = VLESS,153.70.230.18,4433,"610e8f09-898e-4c97-9751-e36a5617988e",transport=tcp,flow=xtls-rprx-vision,over-tls=true,sni=media11139cff.juivert.ir,public-key="OtEa6-ZalxucIadAE-t3oClLdRS-pIxSCGDsYpPWjS4",short-id=322ee1a4154b5187,udp=true
+🌐其他·13 = VLESS,82.148.239.211,443,"bbc9327b-666a-42c2-b6df-0e41f4ca2322",transport=ws,path=/entry/aleque/de10,host=de10-ru.node.aleque-cdn.net,over-tls=true,sni=de10-ru.node.aleque-cdn.net,alpn="h2,http/1.1",udp=true

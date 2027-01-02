@@ -1,0 +1,2 @@
+🇭🇰香港·01 = Socks5,8.210.157.145,6666,"6666","6666",udp=true
+🇭🇰香港·02 = HTTP,brd.superproxy.io,44445,"brd-customer-hl_7fe8f58f-zone-isp_proxy112-ip-142.111.237.164","5lojl2k5wd2k",over-tls=true,udp=false

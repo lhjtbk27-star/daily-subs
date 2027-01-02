@@ -1,0 +1,2 @@
+🇯🇵日本·01 = AnyTLS,168.110.45.7,8444,"d97d007d55ba3d5ce8184c626c036550",sni=www.bing.com,skip-cert-verify=true,udp=true
+🇯🇵日本·02 = AnyTLS,161.33.185.142,8444,"ac57971f6903eabaf989b22d1b149c50",sni=www.bing.com,skip-cert-verify=true,udp=true

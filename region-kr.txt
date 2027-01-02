@@ -1,0 +1,1 @@
+🇰🇷韩国·01 = HTTP,brd.superproxy.io,44445,"brd-customer-hl_30a65a8b-zone-isp_proxy1-ip-103.198.254.169","2qn1qpft42k8",over-tls=true,udp=false

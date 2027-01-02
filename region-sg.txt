@@ -1,0 +1,4 @@
+🇸🇬新加坡·01 = Hysteria2,54.254.185.207,443,"7e68e32f-8015-4f37-9082-70e8b0b58043",sni=www.bing.com,skip-cert-verify=true,udp=true
+🇸🇬新加坡·02 = VLESS,54.254.185.207,443,"7e68e32f-8015-4f37-9082-70e8b0b58043",transport=tcp,flow=xtls-rprx-vision,over-tls=true,sni=api-uat.gppsizestream.link,tls-profile=chrome,public-key="x8aCD8cJtkDvAjcRrcMG05MNiwh11LaKg70KIRvfN0g",short-id=819a87bf1651bf44,udp=true
+🇸🇬新加坡·03 = VLESS,153.76.249.188,443,"5dd77050-4f65-47be-90f8-2d64e69bc47f",transport=tcp,flow=xtls-rprx-vision,over-tls=true,sni=www.ubuntu.com,tls-profile=chrome,public-key="rK0XMkfOhY0bmtRPMqlYFIdHNp_ykgTGKJak5yh3NCk",short-id=9ac65dd266d4055d,udp=true
+🇸🇬新加坡·04 = VLESS,79.108.225.138,443,"6db4d345-bd57-4c36-8561-6a4712023052",transport=tcp,flow=xtls-rprx-vision,over-tls=true,sni=www.ubuntu.com,tls-profile=chrome,public-key="7ufEc2nHBrxBugNoPSCPgQ1DXGhq-szSm9Hprtw7KTY",short-id=d8b20d21aab3e60c,udp=true
